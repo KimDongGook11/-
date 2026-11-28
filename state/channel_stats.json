@@ -1,10 +1,21 @@
 {
-  "collected_at": "2026-11-28T19:04:00+00:00",
+  "collected_at": "2026-11-28T19:05:10+00:00",
   "channel": "경제원픽",
   "subscribers": 42,
   "total_views": 23157,
   "video_count": 52,
   "videos": [
+    {
+      "id": "evWBAeV0kg8",
+      "title": "매출 제로 앱을 10억 달러에 산 페이스북의 신의 한 수 #페이스북 #인스타그램 #기업이야기",
+      "published": "2026-11-28T19:04:28Z",
+      "kind": "shorts",
+      "duration_s": 41,
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
     {
       "id": "f6NBEIhTzLg",
       "title": "연말마다 주식이 오른다는 산타 랠리, 1분이면 이해돼요 #산타랠리 #경제용어 #주식",
@@ -12,7 +23,7 @@
       "kind": "shorts",
       "duration_s": 39,
       "privacy": "public",
-      "views": 495,
+      "views": 531,
       "likes": 1,
       "comments": 0
     },
@@ -34,7 +45,7 @@
       "kind": "shorts",
       "duration_s": 77,
       "privacy": "public",
-      "views": 200,
+      "views": 253,
       "likes": 2,
       "comments": 0
     },
@@ -45,7 +56,7 @@
       "kind": "shorts",
       "duration_s": 58,
       "privacy": "public",
-      "views": 612,
+      "views": 627,
       "likes": 7,
       "comments": 0
     },
@@ -542,17 +553,6 @@
       "privacy": "public",
       "views": 4,
       "likes": 1,
-      "comments": 0
-    },
-    {
-      "id": "rgmxTSFLGZ8",
-      "title": "[AI 상장] 앤스로픽 [IPO 전격 착수], AI 시장 흔드나",
-      "published": "2026-11-14T00:44:14Z",
-      "kind": "shorts",
-      "duration_s": 44,
-      "privacy": "public",
-      "views": 614,
-      "likes": 2,
       "comments": 0
     }
   ]
