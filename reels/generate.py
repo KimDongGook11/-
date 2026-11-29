@@ -370,7 +370,7 @@ def make_reel(series="news", offline=False):
         print("영상 제작: 대담 장편 (가로 약 5분)")
         long_out = config.OUTPUT_DIR / f"long_{rid}.mp4"
         ldur, chapters, thumb, linfo = produce.long(lsc, work / "long", long_out, sources, offline=offline,
-                                                    chart_opts={"start_year": now.year - 1})
+                                                    chart_opts={})   # 일간 최근 1개월 (전일 대비 숫자와 맞게, 11/29)
         return {"id": rid, "series": series, "created_at": now.isoformat(), "sources": sources,
                 "title_en": ep["company"], "topic": ep["episode_ko"], "links": links, "episode": ep,
                 "video": None, "script": lsc, "long_only": True, "talk": True,

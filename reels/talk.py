@@ -206,7 +206,7 @@ def write(job, mats):
    (좋은 예: "semiconductor factory cleanroom", "data center servers", "stock exchange screen", "seoul skyline night").
    감정·추상어, 인물 이름, 로고·브랜드명 금지. 담배·약물·약품·술 취함·선정·폭력·도박 장면도 금지.
 8. 핵심 숫자가 나오는 패널 문장(전체 3~6개)에 number: {{"value": 자료의 숫자 그대로(가격·수치만), "change": 등락폭이 있으면 따로(예: "-7.95%", "+4.6원", 없으면 ""), "label": 10자 내외, "dir": "up|down|none"}}.
-9. 주가 차트(중요): 기업이나 업종을 이야기하는 패널 문장에는 그 기업·업종의 주가 차트를 붙여: "chart": {{"ticker": "...", "label": "기업명 · 최근 1년"}}.
+9. 주가 차트(중요): 기업이나 업종을 이야기하는 패널 문장에는 그 기업·업종의 주가 차트를 붙여: "chart": {{"ticker": "...", "label": "기업명 · 최근 1개월"}}.
    대본에 여러 업종(예: 반도체, 자동차, 배터리, 조선)이 나오면 업종마다 대표 기업 차트를 하나씩, 한 편에 3~6개 폭넓게. 같은 차트는 한 번만.
    티커는 이 목록에서만 골라: {json.dumps(TICKERS, ensure_ascii=False)}
    (이 주제의 참고 티커: {json.dumps(job.get('tickers', []), ensure_ascii=False)}). 차트를 붙인 문장에는 number를 넣지 마.
@@ -225,7 +225,7 @@ JSON으로만 답해:
  "description": "...", "tags": ["..."],
  "intro": [{{"speaker": "host", "text": "...", "keywords": "...", "show_chart": false, "number": null}}],
  "chapters": [{{"title": "...", "year": null, "summary": "...", "segments": [{{"speaker": "host|panel", "text": "...", "keywords": "...", "chart": null, "number": null}}]}}],
- "chart": {{"ticker": "...", "label": "기업명 주가 · 최근 1년"}},
+ "chart": {{"ticker": "...", "label": "기업명 주가 · 최근 1개월"}},
  "key_facts": ["대본에 쓴 숫자·사실 + 근거 매체"]
 }}"""
     d = llm.ask_json(prompt, temperature=0.7)
@@ -284,7 +284,7 @@ MAX_CHARTS = 6
 
 def _chart(name):
     t = TICKERS.get(name)
-    return {"ticker": t, "label": f"{name} · 최근 1년"} if t else None
+    return {"ticker": t, "label": f"{name} · 최근 1개월"} if t else None
 
 
 def ensure_charts(lsc):
@@ -297,7 +297,7 @@ def ensure_charts(lsc):
             break
         ch = _chart(name)
         if ch and name not in words[0]:
-            ch["label"] = f"{words[0]} 대표 · {name} · 최근 1년"
+            ch["label"] = f"{words[0]} 대표 · {name} · 최근 1개월"
         if not ch or ch["ticker"] in have:
             continue
         for k, s in enumerate(flat):

@@ -1,20 +1,19 @@
 {
-  "date": "20261122",
-  "note": "사용자 요청(11/22): 일요일 이슈 뒷담화 샘플을 같은 주제로 이름(진행 지수·패널 정환)과 인사만 바꿔 다시 제작",
-  "topic": "AI 기술주 투매와 미국의 대중국 AI 칩 규제 악재로 글로벌 증시가 급락한 한 주, 코스피에 미친 영향과 다음 주 금통위·미국 PCE 발표를 앞둔 전망",
-  "label_en": "AI selloff and chip curbs hit global stocks",
-  "label_ko": "AI 투매·칩 규제",
-  "company": {"name_ko": "엔비디아 · 삼성전자 · SK하이닉스", "country_ko": "미국·한국", "industry_ko": "AI 반도체 · 증시"},
-  "photo_titles": ["Nvidia", "Korea Exchange", "SK Hynix"],
-  "tickers": ["^KS11", "^SOX", "005930.KS"],
+  "date": "20261129",
+  "note": "사용자 요청(11/29): 일요일 이슈 뒷담화 다시 제작 (차트 기간·숫자 불일치, July 달력 아이콘, 썸네일 수정 후). 같은 주제",
+  "topic": "한국은행의 기준금리 인상 속 정부의 증시안정펀드 확대 투입 발표로 코스피가 4,900선을 급반등한 가운데, 유동성 공급 효과와 다음 주 국내 증시 안착 전망",
+  "label_en": "Market stabilization fund and BOK rate hike",
+  "label_ko": "증안펀드·금리 인상",
+  "company": {"name_ko": "한국은행 · 금융위원회", "country_ko": "한국", "industry_ko": "증시"},
+  "photo_titles": ["Korea Exchange", "Bank of Korea"],
+  "tickers": ["^KS11", "^KQ11", "KRW=X", "005930.KS", "000660.KS", "105560.KS"],
   "queries": [
-    "AI stocks selloff Nvidia China chip export curbs",
-    "Bessent Nvidia China chips",
-    "US restricts remote access AI chips China",
-    "Nasdaq semiconductor selloff week",
-    "코스피 급락 반도체 외국인",
-    "11월 금통위 기준금리 전망",
-    "미국 PCE 발표 다음 주",
-    "Anthropic IPO raise record"
+    "South Korea stock market stabilization fund",
+    "Bank of Korea rate hike November",
+    "KOSPI rebound foreign investors",
+    "Korea AI stocks selloff rescue fund",
+    "증시안정펀드 확대 코스피 반등",
+    "한국은행 기준금리 인상 11월",
+    "코스피 외국인 순매수 다음 주 전망"
   ]
 }

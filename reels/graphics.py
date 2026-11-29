@@ -248,7 +248,8 @@ def panel_b(lsc, ci, out, W=1920, H=1080):
             d.text((cx - d.textlength(lab, font=lf) / 2, ty + 18), lab, font=lf,
                    fill=YELLOW if cur else (170, 178, 196))
     comp = lsc.get("company") or {}
-    info = "  ·  ".join(v for v in (comp.get("name_ko"), comp.get("country_ko"), comp.get("industry_ko")) if v)
+    info = "" if lsc.get("speakers") else \
+        "  ·  ".join(v for v in (comp.get("name_ko"), comp.get("country_ko"), comp.get("industry_ko")) if v)   # 이슈 뒷담화는 생략
     if info:
         d.text((PX, 905), info, font=F("Medium", 28), fill=(190, 198, 214))
     img.save(out)

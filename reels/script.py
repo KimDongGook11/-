@@ -538,7 +538,8 @@ def headline_list(mats, n=4):
     return items
 
 
-POINT_EMOJI = "📈📉💵💰🏦🏭🚗🔋🚢🛢️⛽🌏🇺🇸🇨🇳🇰🇷📦⏰📅🔍💡⚖️🤝🏛️💻📱🧠⚠️🔥❄️🎯🛒🏠✈️⚡"
+# 📅(달력)·🗓은 그림 안에 "July 17"이 찍혀 있어 제외 (11/29 이슈 뒷담화)
+POINT_EMOJI = "📈📉💵💰🏦🏭🚗🔋🚢🛢️⛽🌏🇺🇸🇨🇳🇰🇷📦⏰🔍💡⚖️🤝🏛️💻📱🧠⚠️🔥❄️🎯🛒🏠✈️⚡"
 
 
 def keypoints(texts, topic=""):
