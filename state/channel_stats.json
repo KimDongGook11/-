@@ -1,10 +1,32 @@
 {
-  "collected_at": "2026-11-28T19:05:10+00:00",
+  "collected_at": "2026-11-29T07:19:10+00:00",
   "channel": "경제원픽",
-  "subscribers": 42,
-  "total_views": 23157,
-  "video_count": 52,
+  "subscribers": 44,
+  "total_views": 25193,
+  "video_count": 53,
   "videos": [
+    {
+      "id": "GNPEyK6MM74",
+      "title": "기술도 없던 마이크로소프트는 어떻게 IT 제국이 되었을까? #마이크로소프트 #빌게이츠 #기업이야기",
+      "published": "2026-11-29T03:00:21Z",
+      "kind": "shorts",
+      "duration_s": 65,
+      "privacy": "public",
+      "views": 56,
+      "likes": 3,
+      "comments": 0
+    },
+    {
+      "id": "gBP7gk115Z4",
+      "title": "증안펀드가 뭐길래 주식시장 흔들릴 때마다 뜰까요 #증안펀드 #경제용어 #주식",
+      "published": "2026-11-28T19:07:08Z",
+      "kind": "shorts",
+      "duration_s": 35,
+      "privacy": "private",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
     {
       "id": "evWBAeV0kg8",
       "title": "매출 제로 앱을 10억 달러에 산 페이스북의 신의 한 수 #페이스북 #인스타그램 #기업이야기",
@@ -23,7 +45,7 @@
       "kind": "shorts",
       "duration_s": 39,
       "privacy": "public",
-      "views": 531,
+      "views": 536,
       "likes": 1,
       "comments": 0
     },
@@ -34,8 +56,8 @@
       "kind": "shorts",
       "duration_s": 43,
       "privacy": "public",
-      "views": 523,
-      "likes": 3,
+      "views": 913,
+      "likes": 5,
       "comments": 0
     },
     {
@@ -45,7 +67,7 @@
       "kind": "shorts",
       "duration_s": 77,
       "privacy": "public",
-      "views": 253,
+      "views": 370,
       "likes": 2,
       "comments": 0
     },
@@ -56,8 +78,8 @@
       "kind": "shorts",
       "duration_s": 58,
       "privacy": "public",
-      "views": 627,
-      "likes": 7,
+      "views": 865,
+      "likes": 11,
       "comments": 0
     },
     {
@@ -67,7 +89,7 @@
       "kind": "shorts",
       "duration_s": 59,
       "privacy": "public",
-      "views": 982,
+      "views": 1000,
       "likes": 6,
       "comments": 0
     },
@@ -78,7 +100,7 @@
       "kind": "shorts",
       "duration_s": 40,
       "privacy": "public",
-      "views": 1172,
+      "views": 1179,
       "likes": 11,
       "comments": 0
     },
@@ -89,7 +111,7 @@
       "kind": "shorts",
       "duration_s": 45,
       "privacy": "public",
-      "views": 1017,
+      "views": 1019,
       "likes": 8,
       "comments": 0
     },
@@ -100,7 +122,7 @@
       "kind": "shorts",
       "duration_s": 60,
       "privacy": "public",
-      "views": 930,
+      "views": 929,
       "likes": 13,
       "comments": 3
     },
@@ -353,7 +375,7 @@
       "kind": "long",
       "duration_s": 222,
       "privacy": "public",
-      "views": 35,
+      "views": 38,
       "likes": 1,
       "comments": 0
     },
@@ -531,28 +553,6 @@
       "privacy": "public",
       "views": 7,
       "likes": 2,
-      "comments": 0
-    },
-    {
-      "id": "vw8t_GGBXl4",
-      "title": "미국 [항공 마비] 전격 운항 중단",
-      "published": "2026-11-14T01:20:16Z",
-      "kind": "shorts",
-      "duration_s": 35,
-      "privacy": "public",
-      "views": 5,
-      "likes": 3,
-      "comments": 0
-    },
-    {
-      "id": "jCSS--PL9_c",
-      "title": "MS [대규모 먹통] 전 세계 업무가 멈춘다??",
-      "published": "2026-11-14T00:57:27Z",
-      "kind": "shorts",
-      "duration_s": 37,
-      "privacy": "public",
-      "views": 4,
-      "likes": 1,
       "comments": 0
     }
   ]
