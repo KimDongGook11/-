@@ -1,27 +1,28 @@
 {
-  "id": "ytt20261126-035958",
+  "id": "ytt20261129-174836",
   "series": "youtube",
-  "created_at": "2026-11-26T03:59:58.510891+09:00",
-  "release_tag": "long-t20261126-035958",
+  "created_at": "2026-11-29T17:48:36.573729+09:00",
+  "release_tag": "long-t20261129-174836",
   "keep_release": true,
-  "video_name": "long-t20261126-035958.mp4",
+  "video_name": "long-t20261129-174836.mp4",
   "thumb_name": "thumbnail.jpg",
-  "hook_title": "미국 과잉생산관세 예고, 한국 증시와 제조업에 미칠 파장은?",
-  "yt_title": "미국 과잉생산관세 예고, 한국 증시와 제조업에 미칠 파장은?",
-  "yt_description": "미국 무역대표부(USTR)가 한국을 포함한 14개 교역국에 과잉생산 관세를 예고했습니다.\n1974년 무역법 301조에 근거한 이번 조치로 국내 제조업과 증시에 미칠 영향과 대응책을 짚어봅니다.\n다음 주 통상 일정과 함께 시장 관전 포인트를 확인해 보세요.\n\n⏱ 챕터\n00:00 오프닝\n00:10 이번 주 무슨 일\n00:36 왜 이렇게 커졌나\n01:15 국내 증시 영향\n02:14 다음 주 통상 전망\n02:52 앞으로 지켜볼 점\n\n📚 참고: Yahoo Finance, CNBC, Diplomacy and Law, Al Jazeera, Coalition For A Prosperous America, AgroLatam\nhttps://finance.yahoo.com\nhttps://www.cnbc.com/2026/11/25/us-tariffs-trump-section-301.html\nhttps://www.diplomacyandlaw.com/post/trump-tariffs\n🎞 영상: Pixabay\n🖼 썸네일 사진: Minseong Kim / CC BY-SA 4.0 / Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Ministry_of_Trade,_Industry_and_Energy(South_Korea).JPG\n🤖 이 콘텐츠는 AI로 제작되었습니다.",
+  "hook_title": "기준금리 인상에도 코스피 반등한 이유! 증안펀드 확대의 효과와 다음 주 전망은?",
+  "yt_title": "기준금리 인상에도 코스피 반등한 이유! 증안펀드 확대의 효과와 다음 주 전망은?",
+  "yt_description": "한국은행의 기준금리 인상 발표와 정부의 증시안정펀드 확대 투입 방안 속에서 코스피가 급반등했습니다.\n뉴스 헤드라인 뒤에 숨은 정책 당국의 움직임과 글로벌 AI 우려, 국내 증시 수급의 맥락을 짚어봅니다.\n다음 주 예정된 금융지주 회동 일정과 시장의 안착 가능성까지 사실에 기반해 분석합니다.\n\n⏱ 챕터\n00:00 오프닝\n00:10 이번 주 무슨 일\n01:08 왜 이렇게 커졌나\n01:57 국내 증시 영향\n02:54 다음 주 시장 전망\n03:51 앞으로 지켜볼 점\n\n📚 참고: Yahoo Finance, KED Global, Coinpaper, ABC News - Breaking News, Latest News and Videos, eu.36kr.com, Businesskorea\nhttps://finance.yahoo.com\nhttps://www.kedglobal.com/korean-stock-market/newsView/ked202611270007\nhttps://coinpaper.com/39517/can-south-korea-s-stock-market-rescue-fund-stop-the-ai-stock-selloff\n🎞 영상: Pixabay\n🤖 이 콘텐츠는 AI로 제작되었습니다.",
   "yt_tags": [
-    "관세",
-    "과잉생산관세",
-    "무역법301조",
+    "증시안정펀드",
+    "한국은행",
+    "기준금리",
     "코스피",
+    "코스닥",
     "삼성전자",
     "SK하이닉스",
     "환율",
-    "미국관세",
-    "증시전망",
-    "경제원픽"
+    "주식시장",
+    "이슈뒷담화"
   ],
-  "tg_message_id": 390,
+  "tg_message_id": 489,
   "playlist": "이슈 뒷담화",
-  "slot": "20:00"
+  "slot": "20:00",
+  "waiting_until": "2026-11-29T09:48:16.829479+00:00"
 }
