@@ -408,6 +408,8 @@ def _number(n):
     m = CHANGE_RE.match(value)
     if not change and m and re.search(r"\d", m.group(1)):
         value, change = m.group(1).strip(" ,/("), m.group(2).replace(" ", "")
+    if change and change.lstrip("+-−▲▼ ") == value.lstrip("+-−▲▼ "):   # 같은 숫자를 두 번 쓰지 않음 (11/29 '▼5.21% / -5.21%')
+        change = ""
     return {"value": value[:18], "change": change[:12], "label": str(n.get("label", "")).strip()[:18],
             "dir": d if d in ("up", "down") else "none"}
 

@@ -252,7 +252,7 @@ JSON으로만 답해:
     kw = str(d.get("topic_keyword") or "").strip()[:10]
     from .history import with_keyword, _thumb_fields
     return {"hook_title": with_keyword(str(d.get("hook_title", ""))[:30], kw), "topic_keyword": kw,
-            "thumb_line1": str(d.get("thumb_line1") or "")[:10], "thumb_line2": str(d.get("thumb_line2") or "")[:10],
+            "thumb_line1": _cut(d.get("thumb_line1"), 12), "thumb_line2": _cut(d.get("thumb_line2"), 12),
             **_thumb_fields(d),
             "youtube_title": str(d.get("youtube_title", ""))[:90], "description": str(d.get("description", "")),
             "tags": [str(t).lstrip("#") for t in d.get("tags", [])][:15],
@@ -363,6 +363,15 @@ JSON으로만: {{"lines": ["문장", ...]}}"""
             n += 1
     print(f"  [대화 흐름] 다듬은 문장 {n}개")
     return lsc
+
+
+def _cut(t, n):
+    """썸네일 줄을 n자로 자를 때 단어 중간에서 자르지 않음 (11/29 '코스피 4900 반'으로 잘림)."""
+    t = str(t or "").strip()
+    if len(t) <= n:
+        return t
+    head = t[:n]
+    return head.rsplit(" ", 1)[0] if " " in head else head
 
 
 def build(job_path=None):
