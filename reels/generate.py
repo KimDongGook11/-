@@ -611,6 +611,24 @@ def _us_session_today():
     return True
 
 
+# 예약(자동) 실행이 만들어도 되는 한국시간 범위 (시작 시, 끝 시 미만). 예약이 몇 시간씩 밀리거나
+# 자정을 넘겨 다시 실행되면 새벽에 만들어 주제 후보를 보내는 일이 생겨서(2026-11-29 01:21·03:22) 막음.
+# 텔레그램 명령(/new 등)이나 직접 실행은 --once-per-day가 없어 언제든 됨.
+RUN_WINDOW = {"us": (5, 9), "news": (9, 14), "re": (9, 14), "kr": (15, 19), "history": (9, 20), "term": (18, 24)}
+
+
+def _in_window(series, slot=None):
+    lo, hi = RUN_WINDOW.get(series, (0, 24))
+    if slot:   # 주말 12:00 자리(그때 그 결정·부동산)는 낮 시간대
+        lo, hi = 9, 14
+    h = dt.datetime.now(KST).hour
+    if lo <= h < hi:
+        return True
+    print(f"예약 실행 시간대(한국시간 {lo}시~{hi}시)가 아니라 건너뜁니다. 지금 {h}시. "
+          f"직접 만들려면 텔레그램으로 명령을 보내 주세요.")
+    return False
+
+
 def _today():
     return dt.datetime.now(KST).strftime("%Y%m%d")
 
@@ -657,6 +675,8 @@ def main():
         raise RuntimeError(f"작업이 중단됨(신호 {signum}: 취소 또는 시간 초과)")
     signal.signal(signal.SIGTERM, _on_cancel)
     signal.signal(signal.SIGINT, _on_cancel)
+    if a.once_per_day and not a.offline and not _in_window(series, slot):
+        return
     if a.once_per_day:
         key = ("last_daily" if series == "news" else "last_daily_history_noon" if (slot and series == "history")
                else f"last_daily_{series}")
