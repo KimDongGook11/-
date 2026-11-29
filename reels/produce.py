@@ -298,6 +298,10 @@ def long(lsc, workdir, out, sources, offline=False, chart_opts=None):
     comp = lsc.get("company") or {}
     l1, l2 = graphics.split_thumb(lsc)
     sub = "  ·  ".join(str(v) for v in (lsc.get("year"), comp.get("name_ko"), comp.get("industry_ko")) if v)
+    if lsc.get("speakers"):   # 이슈 뒷담화: 코너 이름 + 날짜 (기관 나열 대신, 11/29)
+        import datetime as _dt
+        k = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9)))
+        sub = f"{lsc.get('series_name', '')}  ·  {k.month}월 {k.day}일 ({graphics.WEEK[k.weekday()]})"
     # 썸네일: 노랑/흰 제목 상자 + 핵심 인물 사진(자유 이용 사진만, 얼굴이 잡히는 것) — 2026-11-26 사용자 결정
     person = (lsc.get("thumb_person") or "").strip()
     titles = ([person] if person else []) + list(lsc.get("wiki_titles") or [])
@@ -307,7 +311,10 @@ def long(lsc, workdir, out, sources, offline=False, chart_opts=None):
     if real:   # 1순위: 위키미디어 공용의 실제 사진 (합성 없음)
         lsc["thumb_credit"] = credit
         thumb = graphics.thumbnail_photo(real, l1, l2, sub, lsc.get("ep"), workdir / "thumbnail.jpg")
+    elif lsc.get("speakers") and frame:
+        # 이슈 뒷담화: 주제와 관계없는 인물 실루엣 합성 금지 (11/29 '모르는 남자' 썸네일) → 영상 속 관련 장면을 선명하게
+        thumb = graphics.thumbnail_photo(str(frame), l1, l2, sub, lsc.get("ep"), workdir / "thumbnail.jpg")
     else:
-        fig = None if offline else doubleexp.figure_for(comp.get("country_ko"), workdir, seed=lsc.get("ep"))
+        fig = None if (offline or lsc.get("speakers")) else doubleexp.figure_for(comp.get("country_ko"), workdir, seed=lsc.get("ep"))
         thumb = graphics.thumbnail(frame, l1, l2, sub, lsc.get("ep"), workdir / "thumbnail.jpg", figure=fig)
     return total, chapters, thumb, {"shots": shots, "words": len(words), "kind": "long"}
