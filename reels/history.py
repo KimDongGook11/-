@@ -231,11 +231,16 @@ def condense_short(long_sc, ep, has_long=True, what_if=None):
         lines += [s["text"] for s in c["segments"]]
     wi_rule = (f"- [그때 샀다면] 마지막 질문 바로 앞 문장은 반드시 이 문장을 숫자 그대로 써 (말투만 자연스럽게, 숫자·연도 변경 금지): "
                f"\"{what_if['sentence']}\"\n" if what_if else "")
-    prompt = f"""아래는 '{SERIES_NAME}' 장편(약 5분) 대본이야. 이걸 인스타 릴스용 40~55초 세로 영상 대본으로 압축해.
+    prompt = f"""아래는 '{SERIES_NAME}' 장편(약 5분) 대본이야. 이걸 인스타 릴스용 60~75초 세로 영상 대본으로 압축해.
 규칙:
 - 아래 대본에 있는 사실만 사용. 새로운 숫자·사실 추가 금지 (아래 [그때 샀다면] 문장만 예외).
 {wi_rule}
-- segments 7~9개, 각 25~45자, 전체 260~340자. 첫 문장은 강한 후킹.
+- segments 11~14개, 각 25~45자, 전체 420~520자. 첫 문장은 강한 후킹.
+- 이야기가 꽉 차게 (11/29 사용자 요청: 스토리가 부족함). 사실 나열이 아니라 한 편의 이야기로, 이 흐름을 꼭 담아:
+  ① 그때 상황(누가, 어떤 처지였나) ② 갈림길(무엇을 걸어야 했나, 반대·위험은 무엇이었나)
+  ③ 결정의 순간(누가 어떤 선택을, 구체적인 장면·숫자 한두 개) ④ 그 뒤 어떻게 됐나(결과와 숫자)
+  ⑤ 지금 우리에게 남은 것(오늘의 회사와 이어지는 한 문장).
+  각 단계 사이에 "그런데", "바로 그때", "결과는 놀라웠어요"처럼 긴장과 전환이 느껴지게. 같은 말 반복으로 길이를 채우지 마.
 {last_rule}
 - keywords는 문장을 눈으로 보이는 구체적 장면으로 바꾼 영어 2~3단어(감정·추상어 금지). 담배·흡연, 약물·알약·주사기 등 약품, 술 취한 모습, 선정적·폭력적 장면, 도박처럼 사회 통념에서 벗어나는 장면도 금지(이야기가 담배·제약 회사여도 공장·건물·사무실 같은 장면으로). 핵심 숫자 1~2문장에 number, 주가 흐름 1문장에 show_chart.
 - yt_title: 유튜브 쇼츠 제목 25~40자, 말하듯 쓴 결론형·질문형 (좋은 예: 삼성도 거절한 안드로이드, 구글은 왜 샀을까? / 파산 직전 애플을 살린 1억 5천만 달러). [ ] 기호와 분류 꼬리표는 쓰지 마. 주제 키워드를 꼭 넣어.
@@ -252,7 +257,7 @@ JSON으로만 답해:
     d = llm.ask_json(prompt, temperature=0.6)
     d["chart"] = long_sc.get("chart")
     d["key_facts"] = long_sc.get("key_facts", [])
-    out = normalize(d)
+    out = normalize(d, max_segs=15)   # 기본값 9개면 늘린 이야기가 잘림
     out["hook_title"] = with_keyword(out["hook_title"], long_sc.get("topic_keyword") or ep.get("company_ko", ""))
     if what_if:
         _ensure_what_if(out, what_if)

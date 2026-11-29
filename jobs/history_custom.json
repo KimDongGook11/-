@@ -1,17 +1,16 @@
 {
-  "date": "20261122",
-  "note": "사용자 요청(11/22): 11/22 새벽 SK하이닉스 편을 지우고 다시 제작 (배경 화면 금지 규칙 적용). 자료는 위키백과에서 자동 수집",
-  "replaces": ["h20261122-003327"],
+  "date": "20261129",
+  "note": "사용자 요청(11/29): 일요일 12시 그때 그 결정을 마이크로소프트로, 이야기를 더 채워서 다시 제작. 자료는 위키백과에서 자동 수집",
   "ep": {
-    "company": "SK Hynix",
-    "company_ko": "SK하이닉스",
-    "year": 2012,
-    "episode_ko": "반도체 불황과 적자 속에서도 하이닉스를 전격 인수하여 세계적 메모리 반도체 거인의 기틀을 마련한 승부수",
+    "company": "Microsoft",
+    "company_ko": "마이크로소프트",
+    "year": 1980,
+    "episode_ko": "직원 수십 명의 작은 회사가 IBM PC용 운영체제 계약을 따내기 위해 남의 운영체제(QDOS)를 사들이고, 판권은 IBM에 넘기지 않은 채 라이선스만 준 결정 — PC 시대의 주인이 바뀐 순간",
     "hot_reason": "",
-    "wiki_titles": ["SK Hynix", "SK Group", "Hynix"],
-    "keywords": ["SK Telecom", "acquisition", "Hynix", "memory", "DRAM"],
-    "ticker": "000660.KS",
-    "listed_since": 1996,
-    "country_ko": "한국"
+    "wiki_titles": ["MS-DOS", "History of Microsoft", "86-DOS"],
+    "keywords": ["IBM", "QDOS", "86-DOS", "Seattle Computer Products", "license", "PC DOS"],
+    "ticker": "MSFT",
+    "listed_since": 1986,
+    "country_ko": "미국"
   }
 }

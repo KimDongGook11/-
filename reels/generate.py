@@ -411,6 +411,7 @@ def make_reel(series="news", offline=False):
         return {**base, "video": None, "script": lsc, "long_only": True}
     print("영상 제작 ② 60초 릴스 (세로)")
     sdur, sinfo = produce.short(ssc, work / "short", out, sources, offline=offline, chart_opts=copt)
+    sinfo["range"] = (45, 85)   # 그때 그 결정 쇼츠 = 약 60~75초 (11/29 이야기 보강)
     return {**base, "video": str(out), "script": ssc, "caption": build_caption(ssc, sources, series),
             "duration": round(sdur, 1), "qc": qc.check(out, sinfo, ssc, offline=offline)}
 
