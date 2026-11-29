@@ -76,6 +76,8 @@ WEEKEND_HISTORY = env("WEEKEND_HISTORY", "true").lower() == "true"
 # 정해진 시간(분) 안에 안 고르면 1순위로 자동 진행. 끄려면 Variables에 TOPIC_PICK=false
 TOPIC_PICK = env("TOPIC_PICK", "true").lower() == "true"
 TOPIC_WAIT = {"us": 15, "kr": 15, "news": 40, "global": 40, "re": 40, "history": 40, "term": 40}
+# 주말은 공개 1시간 전에 제작을 시작해서(2026-11-29 사용자 결정) 주제 고르기 대기를 15분으로
+TOPIC_WAIT_WEEKEND = 15
 # 채널 핸들 (설명란 구독 링크용). 2026-11-21 핸들 변경 완료 → 기본값. 다르게 쓰려면 Variables에 CHANNEL_HANDLE
 CHANNEL_HANDLE = env("CHANNEL_HANDLE", "@econonepick")
 

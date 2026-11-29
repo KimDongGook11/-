@@ -537,6 +537,8 @@ def ask_topic(label, options, minutes):
     텔레그램 버튼으로 고르면 그 번호, 시간 안에 안 고르면 0(1순위). 텔레그램이 없거나 후보가 1개면 바로 0."""
     if not telegram.enabled() or len(options) < 2 or minutes <= 0:
         return 0
+    if dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).weekday() >= 5:   # 주말: 공개 1시간 전 제작이라 짧게
+        minutes = min(minutes, config.TOPIC_WAIT_WEEKEND)
     token = _now().strftime("%m%d%H%M%S")
     body = "\n\n".join(f"{NUM[i]} {o['title']}" + (f"\n   {o['detail']}" if o.get("detail") else "")
                          for i, o in enumerate(options[:3]))
