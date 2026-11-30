@@ -1,0 +1,89 @@
+{
+  "id": "n20261130-100456",
+  "series": "news",
+  "created_at": "2026-11-30T10:04:56.021360+09:00",
+  "video": "/home/runner/work/-/-/output/reel_n20261130-100456.mp4",
+  "sources": [
+    "AP News",
+    "Bloomberg Tax",
+    "Yahoo Sports",
+    "Reuters"
+  ],
+  "caption": "이란 앞바다에서 발생한 유조선 기뢰 피격 사고! 🛢️\n중동 정세 불안이 유가와 물가에 어떤 변화를 가져올지 함께 점검해 보세요.\n\n#유가 #국제유가 #원유 #중동위기 #경제뉴스\n\n📰 출처: AP News, Bloomberg Tax, Yahoo Sports\n🎞 영상: Pixabay\n🤖 이 콘텐츠는 AI로 제작되었으며 투자 권유가 아닙니다.\n\n#경제뉴스 #글로벌경제 #유가 #국제유가",
+  "duration": 35.7,
+  "qc": {
+    "ok": false,
+    "items": [
+      [
+        "길이",
+        false,
+        "36초 (권장 70~110초)"
+      ],
+      [
+        "화면 끊김",
+        true,
+        "없음"
+      ],
+      [
+        "규격",
+        true,
+        "1080×1920"
+      ],
+      [
+        "배경",
+        true,
+        "실사 영상 92%"
+      ],
+      [
+        "자막",
+        true,
+        "단어 82개"
+      ],
+      [
+        "검은 화면",
+        true,
+        "없음"
+      ],
+      [
+        "멈춘 화면",
+        true,
+        "없음"
+      ]
+    ]
+  },
+  "title_en": "Latest news",
+  "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5VTmszLTZ2Z0NXaUtTRlVld2thUHQ0OXRaYXV0cGlMNGE1b1EyN3JoajJfeWR6ZEVESG5sLWd1dFpjZXZiUzlqb0ln?oc=5",
+  "topic": "Third oil tanker hit by sea mine and catches fire off Iranian coast",
+  "links": [
+    "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5VTmszLTZ2Z0NXaUtTRlVld2thUHQ0OXRaYXV0cGlMNGE1b1EyN3JoajJfeWR6ZEVESG5sLWd1dFpjZXZiUzlqb0ln?oc=5",
+    "https://news.google.com/rss/articles/CBMipwFBVV95cUxPc1pjWnlPWXZ0bVg2T3RReVJ6TU0ySjJDdm55Nm85OGF2Q0xMbUk3Smo2VmVfRTQ4cFQ3VVlYdnNhNEdFbzdrR3Z0dVhldmJJSHVTTkdvOTAzWTJmdEFiZVdwWUZVZUppRmw1R2FkTktXcGthVEVHWmhoTGJFakJWaENuaDNmaXNUZ2syb3JrVHRLNzB4Q1BYWVRJeko1M1pCZXI2dnEwYw?oc=5",
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOUUhGNTlEOVNpR1cyQThJWlU3NkNWTFNXNlEwa2dLdVRiaE9saFN3bkdWVHhHamlLYWJLeFhUOFJqQjlvQUhDWGwxUEJiYVVOeUgxczB6QnNwZHNxVlZBLXpvR3ZGdExRT3VRWkNPQ2xxbjNjM3V6Y0xpMzRUenN0S0F5M3FaR3RJN3NF?oc=5",
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5nb1FKRHlvTUpJSjU3eHFwQVhaZjR1eC15U3RBQkViNjhTLURNaVlaOWNSeURXdEg0X0pyY1VJbkpjblIxaktCQkxIY3lBcWxnbV8yWVJ5UjRQZmxqSlRsUndaa1dpTkpL?oc=5",
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTE5LN08wMmtZVUlRR0pvNjZRazk3NmROZTBZX2ZheGctd2tFMHdKWjBJdHRlZzhYelZNcXRJU29lNUZKbUJWeDVncGRPclRUNmJ1bmVVS0lrTEo3cjNXQTczdm5Vc1hZcWtrLUg2TlRB?oc=5",
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTE9MRm1yOHZNdF9wNHphNUNxQW5VZTAzVm9BT1ZmQmUzQ0xkeHpCa3BkT2dHb3paaGNsakI1NkJubjVPZG9xN0RPZnRwQzVFLWowVG16OXEwS1Q4WHdkc3I4TlpmdGd1SjUwQ0c1bmFnY3JUTWtYV2ZN?oc=5",
+    "https://news.google.com/rss/articles/CBMieEFVX3lxTFBQajFBRXlKbnBka2lSUU9LOS1uLVVmX2FhYWFpN1FrV2l2bEtqWk5WY0dfbHZiVWJ3T21TUEpmRWI1Sm8xZ1FwWU5WeTdXNHJuTF94OGstNTAzbFI2Yy00MG5PRklXOWRMOTVGeHczZy1aek05VDhrOA?oc=5",
+    "https://news.google.com/rss/articles/CBMifkFVX3lxTE9uMG5iTFFPLURwalVySDJLLVZrY0ZQZ0loT2xKaWtvMDJ1YXlHeGJKRXVIY1NQbnhvVnM5R0xhb2JWZFRXTF94WjE5MngzemRIZVl4U19ubWswSW9Ma0gyM04tc2NtbTN1d2lFM3p0OG5JNmFFTkJyZWdBYWdfZw?oc=5"
+  ],
+  "kr": true,
+  "release_tag": "reel-n20261130-100456",
+  "cover_name": "cover.jpg",
+  "tg_message_id": 508,
+  "sent_at": "2026-11-30T01:08:43.481121+00:00",
+  "hook_title": "이란 앞바다 유조선 [기뢰] 피격",
+  "tag": "유가",
+  "hashtags": [
+    "#경제뉴스",
+    "#글로벌경제",
+    "#유가",
+    "#국제유가"
+  ],
+  "brand": "",
+  "yt_title": "이란 해상 기뢰 폭발, 유가와 내 지갑에 미치는 영향은?",
+  "title_tags": [
+    "#유가",
+    "#국제유가",
+    "#경제뉴스"
+  ],
+  "question": "유가 변동에 따른 내 계좌의 영향, 여러분은 어떻게 생각하세요?",
+  "waiting_until": "2026-11-30T03:04:43.481779+00:00"
+}
