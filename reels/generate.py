@@ -216,8 +216,20 @@ def _news_script(focus="global"):
 def _term_script():
     """1분 경제 용어: 오늘 영상에 나온 용어 후보 3개 → 주제 고르기 → 위키백과 근거로 30~40초 대본."""
     from . import term
+    import json as _json
+    pf = config.ROOT / "jobs" / "term_pick.json"   # 지정 용어 (오늘 날짜면 후보 고르기 없이 그 용어로)
+    want = None
+    try:
+        jp = _json.loads(pf.read_text(encoding="utf-8"))
+        want = jp.get("term") if str(jp.get("date")) == _today() else None
+    except Exception:
+        pass
+    w = term.wiki_summary(want) if want else None
+    if want:
+        print(f"  [지정 용어] {want} → " + ("위키백과 근거 있음" if w else "근거 없음 → 평소대로"))
     print("1) 오늘 영상에서 용어 후보 찾기 (위키백과 근거 확인)")
-    cands = term.candidates(3)
+    cands = ([{"term": want, "why": jp.get("why", ""), "context": jp.get("context", ""), "wiki": w}] if w
+             else term.candidates(3))
     if not cands:
         raise RuntimeError("오늘 영상에서 근거 있는 경제 용어 후보를 찾지 못했습니다.")
     c = 0
