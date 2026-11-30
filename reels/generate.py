@@ -94,6 +94,19 @@ def _custom_news():
     return c
 
 
+def _wanted_topic(focus):
+    """jobs/news_pick.json {"date": "YYYYMMDD", "focus": "global", "keyword": "OpenAI|오픈AI"} → 오늘이면 그 단어가 든 후보로."""
+    import json
+    f = config.ROOT / "jobs" / "news_pick.json"
+    try:
+        c = json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if str(c.get("date")) != _today() or c.get("focus", "global") != focus:
+        return None
+    return c.get("keyword") or None
+
+
 def _news_script(focus="global"):
     """focus: global = 12:00 오늘의 원픽, us = 07:00 미국 증시 마감, kr = 17:00 국내 마감 브리핑·뉴스 정리,
     re = 토요일 12:00 주간 부동산. 모든 시리즈는 '이미 다룬 주제' 기록을 함께 써서 같은 이슈가 겹치지 않음."""
@@ -132,7 +145,21 @@ def _news_script(focus="global"):
         buzz = (tg_ideas + [c["title"] for c in cands if c.get("tg_signal")])[:15] or None
         idx, pick = script.pick_story(cands, history_log, focus=focus, market=mk["body"] if mk else "", buzz=buzz)
         opts = pick.get("options") or []
-        if config.TOPIC_PICK and len(opts) >= 2:   # 후보 2~3개를 텔레그램으로 → 고른 주제로 (2026-11-28)
+        want = _wanted_topic(focus)
+        hit = None
+        if want:   # 다시 만들 때 사용자가 고른 주제 (jobs/news_pick.json: 오늘 날짜 + 단어)
+            import re as _re
+            pat = _re.compile(want, _re.I)
+            hit = next((o for o in opts if pat.search(o.get("title_ko", "") + " " + o.get("topic", "") + " "
+                                                       + cands[o["pick"]]["title"])), None)
+            if hit is None:
+                j = next((j for j, c in enumerate(cands[:40]) if pat.search(c["title"] + " " + c.get("summary", ""))), None)
+                if j is not None:
+                    hit = {"pick": j, "topic": cands[j]["title"], "reason": "사용자 지정 주제"}
+            print(f"  [지정 주제] '{want}' → " + (cands[hit["pick"]]["title"] if hit else "후보에 없음 → 평소대로"))
+        if hit:
+            idx, pick = hit["pick"], hit
+        elif config.TOPIC_PICK and len(opts) >= 2:   # 후보 2~3개를 텔레그램으로 → 고른 주제로 (2026-11-28)
             series = {"global": "news"}.get(focus, focus)
             c = approval.ask_topic(pending.LABEL.get(series, series), [
                 {"title": o["title_ko"], "detail": " · ".join(x for x in (o.get("reason", ""), cands[o["pick"]]["source"]) if x)}
