@@ -150,10 +150,10 @@ def _news_script(focus="global"):
         if want:   # 다시 만들 때 사용자가 고른 주제 (jobs/news_pick.json: 오늘 날짜 + 단어)
             import re as _re
             pat = _re.compile(want, _re.I)
-            hit = next((o for o in opts if pat.search(o.get("title_ko", "") + " " + o.get("topic", "") + " "
-                                                       + cands[o["pick"]]["title"])), None)
+            # 제목에 그 단어가 있는 후보만 (요약에만 언급된 다른 기사는 제외 — 11/30 '아마존 AI 칩'이 잡힘)
+            hit = next((o for o in opts if pat.search(o.get("title_ko", "") + " " + cands[o["pick"]]["title"])), None)
             if hit is None:
-                j = next((j for j, c in enumerate(cands[:40]) if pat.search(c["title"] + " " + c.get("summary", ""))), None)
+                j = next((j for j, c in enumerate(cands[:60]) if pat.search(c["title"])), None)
                 if j is not None:
                     hit = {"pick": j, "topic": cands[j]["title"], "reason": "사용자 지정 주제"}
             print(f"  [지정 주제] '{want}' → " + (cands[hit["pick"]]["title"] if hit else "후보에 없음 → 평소대로"))
@@ -187,7 +187,12 @@ def _news_script(focus="global"):
     sc = script.write_script(mats, pick.get("topic") or main["title"], config.BRAND_NAME, recent=history_log, focus=focus)
     print("4) 팩트체크 (숫자 대조 + AI 검증)")
     try:
+        n0 = len(sc["segments"])
         sc, sc["factcheck"] = factcheck.run(sc, mats, skip_last=1)   # 마지막 질문은 사실 확인 대상이 아님
+        if len(sc["segments"]) < max(6, n0 * 0.65):
+            # 11/30: 가벼운 모델 대본이 팩트체크에서 절반 넘게 빠져 앞부분 없는 영상이 나감 → 내보내지 않고 실패로
+            raise RuntimeError(f"팩트체크로 문장이 너무 많이 빠졌어요 ({n0}→{len(sc['segments'])}문장). "
+                               "대본 AI 한도가 부족한 때일 수 있어요. 잠시 뒤 다시 만들어 주세요.")
     except Exception as e:
         print(f"  [팩트체크] 건너뜀: {e}")
         sc["factcheck"] = None
