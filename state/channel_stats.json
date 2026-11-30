@@ -1,10 +1,65 @@
 {
-  "collected_at": "2026-11-29T07:19:10+00:00",
+  "collected_at": "2026-11-30T08:09:34+00:00",
   "channel": "경제원픽",
-  "subscribers": 44,
-  "total_views": 25193,
-  "video_count": 53,
+  "subscribers": 43,
+  "total_views": 27130,
+  "video_count": 58,
   "videos": [
+    {
+      "id": "qHRrHep6uLY",
+      "title": "코스피 6% 폭등 5221선 마감, 증안펀드 10조 투입 #코스피 #삼성전자 #경제뉴스",
+      "published": "2026-11-30T08:00:17Z",
+      "kind": "shorts",
+      "duration_s": 61,
+      "privacy": "public",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "0fvRk33roS8",
+      "title": "12월 미 금리 결정 전 연준 블랙아웃 진입, 한국 증시는 영향받을까? #미국금리 #연준 #글로벌경제",
+      "published": "2026-11-30T03:00:27Z",
+      "kind": "shorts",
+      "duration_s": 66,
+      "privacy": "public",
+      "views": 29,
+      "likes": 2,
+      "comments": 0
+    },
+    {
+      "id": "gBP7gk115Z4",
+      "title": "증안펀드가 뭐길래 주식시장 흔들릴 때마다 뜰까요 #증안펀드 #경제용어 #주식",
+      "published": "2026-11-29T12:00:21Z",
+      "kind": "shorts",
+      "duration_s": 35,
+      "privacy": "public",
+      "views": 426,
+      "likes": 2,
+      "comments": 0
+    },
+    {
+      "id": "1N7ma_2O-6Q",
+      "title": "한은 금리 인상 속 증시안정펀드 투입! 코스피 4,900선 반등과 다음 주 전망은?",
+      "published": "2026-11-29T11:38:04Z",
+      "kind": "shorts",
+      "duration_s": 169,
+      "privacy": "public",
+      "views": 11,
+      "likes": 1,
+      "comments": 0
+    },
+    {
+      "id": "evWBAeV0kg8",
+      "title": "매출 제로 앱을 10억 달러에 산 페이스북의 신의 한 수 #페이스북 #인스타그램 #기업이야기",
+      "published": "2026-11-29T09:00:36Z",
+      "kind": "shorts",
+      "duration_s": 41,
+      "privacy": "public",
+      "views": 530,
+      "likes": 1,
+      "comments": 0
+    },
     {
       "id": "GNPEyK6MM74",
       "title": "기술도 없던 마이크로소프트는 어떻게 IT 제국이 되었을까? #마이크로소프트 #빌게이츠 #기업이야기",
@@ -12,30 +67,8 @@
       "kind": "shorts",
       "duration_s": 65,
       "privacy": "public",
-      "views": 56,
+      "views": 301,
       "likes": 3,
-      "comments": 0
-    },
-    {
-      "id": "gBP7gk115Z4",
-      "title": "증안펀드가 뭐길래 주식시장 흔들릴 때마다 뜰까요 #증안펀드 #경제용어 #주식",
-      "published": "2026-11-28T19:07:08Z",
-      "kind": "shorts",
-      "duration_s": 35,
-      "privacy": "private",
-      "views": 0,
-      "likes": 0,
-      "comments": 0
-    },
-    {
-      "id": "evWBAeV0kg8",
-      "title": "매출 제로 앱을 10억 달러에 산 페이스북의 신의 한 수 #페이스북 #인스타그램 #기업이야기",
-      "published": "2026-11-28T19:04:28Z",
-      "kind": "shorts",
-      "duration_s": 41,
-      "privacy": "private",
-      "views": 0,
-      "likes": 0,
       "comments": 0
     },
     {
@@ -45,7 +78,7 @@
       "kind": "shorts",
       "duration_s": 39,
       "privacy": "public",
-      "views": 536,
+      "views": 538,
       "likes": 1,
       "comments": 0
     },
@@ -56,7 +89,7 @@
       "kind": "shorts",
       "duration_s": 43,
       "privacy": "public",
-      "views": 913,
+      "views": 989,
       "likes": 5,
       "comments": 0
     },
@@ -67,7 +100,7 @@
       "kind": "shorts",
       "duration_s": 77,
       "privacy": "public",
-      "views": 370,
+      "views": 430,
       "likes": 2,
       "comments": 0
     },
@@ -78,8 +111,8 @@
       "kind": "shorts",
       "duration_s": 58,
       "privacy": "public",
-      "views": 865,
-      "likes": 11,
+      "views": 992,
+      "likes": 12,
       "comments": 0
     },
     {
@@ -89,8 +122,8 @@
       "kind": "shorts",
       "duration_s": 59,
       "privacy": "public",
-      "views": 1000,
-      "likes": 6,
+      "views": 1016,
+      "likes": 7,
       "comments": 0
     },
     {
@@ -100,7 +133,7 @@
       "kind": "shorts",
       "duration_s": 40,
       "privacy": "public",
-      "views": 1179,
+      "views": 1195,
       "likes": 11,
       "comments": 0
     },
@@ -111,7 +144,7 @@
       "kind": "shorts",
       "duration_s": 45,
       "privacy": "public",
-      "views": 1019,
+      "views": 1022,
       "likes": 8,
       "comments": 0
     },
@@ -122,7 +155,7 @@
       "kind": "shorts",
       "duration_s": 60,
       "privacy": "public",
-      "views": 929,
+      "views": 930,
       "likes": 13,
       "comments": 3
     },
@@ -133,7 +166,7 @@
       "kind": "shorts",
       "duration_s": 68,
       "privacy": "public",
-      "views": 437,
+      "views": 443,
       "likes": 6,
       "comments": 0
     },
@@ -232,7 +265,7 @@
       "kind": "shorts",
       "duration_s": 49,
       "privacy": "public",
-      "views": 900,
+      "views": 901,
       "likes": 3,
       "comments": 0
     },
@@ -243,7 +276,7 @@
       "kind": "shorts",
       "duration_s": 37,
       "privacy": "public",
-      "views": 1107,
+      "views": 1108,
       "likes": 8,
       "comments": 0
     },
@@ -375,7 +408,7 @@
       "kind": "long",
       "duration_s": 222,
       "privacy": "public",
-      "views": 38,
+      "views": 43,
       "likes": 1,
       "comments": 0
     },
@@ -441,7 +474,7 @@
       "kind": "shorts",
       "duration_s": 72,
       "privacy": "public",
-      "views": 317,
+      "views": 318,
       "likes": 5,
       "comments": 0
     },
@@ -520,39 +553,6 @@
       "privacy": "public",
       "views": 5,
       "likes": 1,
-      "comments": 0
-    },
-    {
-      "id": "GvMfrhNLEHo",
-      "title": "월가의 거센 비난 속에서도 CUDA에 사운을 건 엔비디아의 베팅",
-      "published": "2026-11-15T10:02:10Z",
-      "kind": "long",
-      "duration_s": 334,
-      "privacy": "public",
-      "views": 7,
-      "likes": 2,
-      "comments": 0
-    },
-    {
-      "id": "Ccr3chXHRCc",
-      "title": "디지털카메라를 먼저 만들고도 무너진 코닥 | 그때 그 결정 EP.2",
-      "published": "2026-11-14T13:31:15Z",
-      "kind": "long",
-      "duration_s": 339,
-      "privacy": "public",
-      "views": 3,
-      "likes": 1,
-      "comments": 0
-    },
-    {
-      "id": "PUUnfTzuOUg",
-      "title": "닌텐도의 기습 배신, 플레이스테이션이 탄생한 이유",
-      "published": "2026-11-14T07:25:05Z",
-      "kind": "long",
-      "duration_s": 222,
-      "privacy": "public",
-      "views": 7,
-      "likes": 2,
       "comments": 0
     }
   ]
