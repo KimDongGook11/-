@@ -371,6 +371,12 @@ def handle(updates):
                 telegram.answer_callback(cq["id"], "선택했어요")
                 continue
             p = pending.find(rid)
+            if not p:   # 이 작업이 시작된 뒤 새로 만든 영상일 수 있음 → 최신 대기 목록을 받아 다시 찾기 (12/1 '만료' 오판)
+                try:
+                    _sync()
+                except Exception as e:
+                    print(f"  [텔레그램] 대기 목록 새로 받기 실패: {e}")
+                p = pending.find(rid)
             print(f"  [텔레그램] 버튼 {action} ({rid}) → {'대기 영상' if p else '만료'}")
             if not p:
                 telegram.answer_callback(cq["id"], "만료된 영상이에요")
