@@ -1,0 +1,90 @@
+{
+  "id": "u20261202-061002",
+  "series": "us",
+  "created_at": "2026-12-02T06:10:02.642251+09:00",
+  "video": "/home/runner/work/-/-/output/reel_u20261202-061002.mp4",
+  "sources": [
+    "Yahoo Finance",
+    "Financial Times",
+    "CNBC",
+    "The Northern Miner",
+    "BigGo Finance",
+    "Reuters",
+    "Bloomberg"
+  ],
+  "caption": "한국 수출 1조 달러 시대 개막! 🚀\n반도체가 이끈 역대급 기록 확인해보세요.\n\n#경제뉴스 #글로벌경제 #반도체 #수출 #증시\n\n📰 출처: Yahoo Finance, Financial Times, CNBC\n🎞 영상: Pixabay\n🤖 이 콘텐츠는 AI로 제작되었으며 투자 권유가 아닙니다.\n\n#경제뉴스 #글로벌경제",
+  "duration": 59.6,
+  "qc": {
+    "ok": false,
+    "items": [
+      [
+        "길이",
+        false,
+        "60초 (권장 70~110초)"
+      ],
+      [
+        "화면 끊김",
+        true,
+        "없음"
+      ],
+      [
+        "규격",
+        true,
+        "1080×1920"
+      ],
+      [
+        "배경",
+        true,
+        "실사 영상 95%"
+      ],
+      [
+        "자막",
+        true,
+        "단어 119개"
+      ],
+      [
+        "검은 화면",
+        true,
+        "없음"
+      ],
+      [
+        "멈춘 화면",
+        true,
+        "없음"
+      ]
+    ]
+  },
+  "title_en": "AI boom boosts South Korea’s annual exports to $1tn for first time",
+  "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQa3FBUHdaWl96X0wxeWFnOWZ1Ql9tUzhJUUZyazA3c0Y5T0trUE1hcmxEU2w0NlVvQmpBQjBWN0lyOUVqTGZhRkZQci14Zk81VUctLTlsNVpvellzTkZobWpZcWFVcHdVcXg3N0x2YS1kX2xIRmxwTWNCMkotRVM0VFo3TmI?oc=5",
+  "topic": "AI boom boosts South Korea’s annual exports to $1tn for first time",
+  "links": [
+    "https://finance.yahoo.com",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxQa3FBUHdaWl96X0wxeWFnOWZ1Ql9tUzhJUUZyazA3c0Y5T0trUE1hcmxEU2w0NlVvQmpBQjBWN0lyOUVqTGZhRkZQci14Zk81VUctLTlsNVpvellzTkZobWpZcWFVcHdVcXg3N0x2YS1kX2xIRmxwTWNCMkotRVM0VFo3TmI?oc=5",
+    "https://www.cnbc.com/2026/12/01/south-korea-exports-double-as-chip-shipments-surge-265percent.html",
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxQYmdoeFN4NWxFd0Z1aG9qV1B0c3FyQTFsX0ZCZG9SQTgxT3dyOWFFOUdHSE1JVHRBU0ZjOXM0QUpLbDBDQ3hCYV9nei1yT3AwbFhXenRObjBoM1RLNzFyNDdOejVqQmZXTWhuSkdTY0lfTC1wdkw4QnVXTFFwdFlZWkN1U2NsU19UbDNoYnJIMjZqaTg2MF9fbmdZVkU?oc=5",
+    "https://news.google.com/rss/articles/CBMidkFVX3lxTE9qcUlfbGNZTGtQQ0JLSEU4UE82d0NzTW5wUVpzaVN1NGJRVTJUbEFQaUdKVFBTSnFMY0gxQjUtMUpCdF9Jb3JtQWRnd3IxMkNmYkkwZlkzd1VLTlZ2WDhod1dabFZUQUlLMEVOQ09lWTIwZzVWemc?oc=5",
+    "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPN0FRR2Vqb3F3Z05IR09hNjZOYnRMM3BYZ1R4d3NhRWVVZllQYnJ2cUd2TTlVUzdHRGx6V0RtQzJtb1pyYm9MOGs2dl9KcVh1dGVOWm5LbmJLNmpHXy01aTlwRlItbjZKRWdpWlBhazdTTXVVdlY3VnJ4c0tMWHRhazJmWTZ6c3NNM1RiTnFwQTNHZmtmVW13V3VSOHp5NUc2b29zRmI2cHpyeGs?oc=5",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYmdCN3ZSV2JfOEdabk1VTm1iWDloVmtsSFoxbUM0OXNLWXJwYVRwN0RWZkRYSGRLX1RJSG96WDRDNGp6WG82YzFDNjhyRVBRUDB0eUtnUkdRdTlwVnZoUmw0TFNmMEJTOFg2SHBfQ19keGJOVnRsVzNwdVZVVm9BX3d6TjhxTFYxY24wWVlwWFg2ODNnd192ODBQbUN1ZUpxczBwWl9RaHVwOFRyYUYwdVlsSnI?oc=5",
+    "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZlYyZG5OaVdvTHJXWl83X3JjcUd6VHR3aFkwMkRiTWYzWTE0aHRTQjIxOEwwTC0zVmFxQlNCMjAyMUhQS1B2SXhDSWE1VUZZZ3FlMXc1ZEZVNGpJbWRvVFhHQVZoUjFYRHF1akkxQ0FFbEhXbTdESlFocFhFc0VmaDFDdDEzamxWNmtfSFVZOHZTMmRZeGx5ZC1MN19JX0w5b3VhOTk1VmFtQ19HM1BLd3J3?oc=5"
+  ],
+  "kr": true,
+  "release_tag": "reel-u20261202-061002",
+  "cover_name": "cover.jpg",
+  "tg_message_id": 593,
+  "sent_at": "2026-12-01T21:33:45.580080+00:00",
+  "hook_title": "수출 [1조 달러] 최초 돌파",
+  "tag": "수출·반도체",
+  "hashtags": [
+    "#경제뉴스",
+    "#글로벌경제"
+  ],
+  "brand": "",
+  "yt_title": "한국 연간 수출 1조 달러 최초 돌파, 반도체가 이끈 역대급 기록",
+  "title_tags": [
+    "#반도체",
+    "#수출",
+    "#경제뉴스"
+  ],
+  "question": "반도체 수출 호조, 내년에도 계속 이어질까요?",
+  "waiting_until": "2026-12-01T23:09:45.580771+00:00"
+}
