@@ -281,11 +281,18 @@ def render_full(sc, scenes, words, total, hook, outro, narration, sfx, sources, 
     }
     pf = run_dir / "props.json"
     pf.write_text(json.dumps(props, ensure_ascii=False), "utf-8")
+    raw = Path(out).with_name(Path(out).stem + "_raw.mp4")
     try:
-        run(["npx", "remotion", "render", "src/index.ts", "Short", str(Path(out).resolve()), f"--props={pf.resolve()}",
+        run(["npx", "remotion", "render", "src/index.ts", "Short", str(raw.resolve()), f"--props={pf.resolve()}",
              "--codec=h264", "--crf=18", "--concurrency=4", "--log=error"],
             timeout=max(1200, int(total * 25)), cwd=ROOT)
+        # 소리 크기를 기존 영상과 같게 (-14 LUFS, 유튜브 기준). 영상은 다시 인코딩하지 않음
+        run(["ffmpeg", "-nostdin", "-y", "-i", str(raw), "-c:v", "copy",
+             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000", "-c:a", "aac", "-b:a", "192k",
+             "-movflags", "+faststart", str(out)], timeout=600)
     except Exception as e:
         print(f"  [모션] 전체 화면 렌더 실패 → 기존 방식으로: {e}")
         return None
+    finally:
+        raw.unlink(missing_ok=True)
     return out if Path(out).exists() and Path(out).stat().st_size > 50000 else None
