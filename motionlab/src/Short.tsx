@@ -14,6 +14,7 @@ export type Word = [number, number, string, number]; // [시작초, 끝초, 단�
 export type ShortProps = {
   total: number; hook: number; outro: number;
   title: string; tag: string; series: string; date: string; brand: string;
+  card?: { kw: string; hit?: string; sub?: string }; // 화면 제목 = 키워드 카드 (주제어 / 핵심 숫자 / 보조)
   scenes: Scene[]; words: Word[]; sources: string[];
   question?: string; slogan?: string;
   audio?: string; sfx?: string; bgm?: string;
@@ -60,50 +61,56 @@ const Vignette: React.FC = () => (
   <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.38) 100%)" }} />
 );
 
-// 제목을 단어로 나누되 [강조 구간]은 한 덩어리로 (예: "코스피 [6% 폭등] 마감" → 코스피 / [6% 폭등] / 마감)
-const tokens = (t: string) => (t.match(/\[[^\]]+\][^\s\[]*|[^\s\[\]]+/g) || []);   // 강조 뒤 쉼표·물음표는 붙여서
+const cardOf = (p: ShortProps) => p.card && p.card.kw ? p.card
+  : { kw: p.title.replace(/[\[\]]/g, ""), hit: "", sub: "" };
 
-// 인트로: 꼬리표 → 큰 제목(단어마다 차례로) → 날짜, 끝에서 빠르게 퇴장
+// 인트로: 꼬리표 → 주제어 → 핵심 숫자(가장 크게, 노랑) → 보조, 각자 차례로. 끝에서 빠르게 퇴장
 const Intro: React.FC<{ p: ShortProps; len: number }> = ({ p, len }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const c = cardOf(p);
   const pill = spring({ frame: f, fps, config: theme.spring.bouncy });
-  const words = tokens(p.title);
+  const a = spring({ frame: f - 3, fps, config: theme.spring.snappy });
+  const b = spring({ frame: f - 8, fps, config: theme.spring.bouncy });
+  const d = spring({ frame: f - 13, fps, config: theme.spring.smooth });
   const out = interpolate(f, [len - 9, len - 1], [0, 1], { ...clamp, easing: theme.ease.in });
+  const hitSize = (c.hit || "").length > 7 ? 150 : 190;
   return (
-    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 80px", fontFamily: theme.font,
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 70px", fontFamily: theme.font, textAlign: "center",
       opacity: 1 - out, transform: `scale(${1 + out * 0.08})` }}>
-      <div style={{ background: C.hero, color: "#111", fontSize: 46, fontWeight: 900, padding: "10px 34px", borderRadius: 999,
-        transform: `scale(${0.4 + 0.6 * pill})`, opacity: pill, marginBottom: 44 }}>{p.tag}</div>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: 26, rowGap: 6, maxWidth: 920 }}>
-        {words.map((w, i) => {
-          const s = spring({ frame: f - 3 - i * 3, fps, config: theme.spring.snappy });
-          return <span key={i} style={{ display: "inline-block", fontSize: words.length > 5 ? 104 : 124, fontWeight: 900, color: C.text,
-            letterSpacing: -3, lineHeight: 1.12, opacity: s, transform: `translateY(${interpolate(s, [0, 1], [50, 0])}px) scale(${interpolate(s, [0, 1], [0.9, 1])})`,
-            textShadow: w.includes("[") ? `0 0 50px ${C.glow}` : undefined }}><Hl t={w} /></span>;
-        })}
-      </div>
-      <div style={{ marginTop: 48, color: C.textDim, fontSize: 38, fontWeight: 700,
-        opacity: interpolate(f, [10, 20], [0, 1], { ...clamp, easing: theme.ease.out }) }}>{p.date}</div>
+      <div style={{ background: C.hero, color: "#111", fontSize: 44, fontWeight: 900, padding: "10px 32px", borderRadius: 999,
+        transform: `scale(${0.4 + 0.6 * pill})`, opacity: pill, marginBottom: 40 }}>{p.tag}</div>
+      <div style={{ color: C.text, fontSize: c.hit ? 110 : 150, fontWeight: 900, letterSpacing: -3, lineHeight: 1.05, wordBreak: "keep-all",
+        opacity: a, transform: `translateY(${interpolate(a, [0, 1], [50, 0])}px)` }}>{c.kw}</div>
+      {c.hit ? <div style={{ color: C.hero, fontSize: hitSize, fontWeight: 900, letterSpacing: -6, lineHeight: 1.05, marginTop: 6, whiteSpace: "nowrap",
+        opacity: b, transform: `scale(${interpolate(b, [0, 1], [0.6, 1])})`, textShadow: `0 0 60px ${C.glow}` }}>{c.hit}</div> : null}
+      {c.sub ? <div style={{ color: C.textDim, fontSize: 64, fontWeight: 800, marginTop: 18, letterSpacing: -1,
+        opacity: d, transform: `translateY(${interpolate(d, [0, 1], [24, 0])}px)` }}>{c.sub}</div> : null}
+      <div style={{ marginTop: 40, color: "rgba(255,255,255,0.5)", fontSize: 34, fontWeight: 700,
+        opacity: interpolate(f, [14, 24], [0, 1], { ...clamp, easing: theme.ease.out }) }}>{p.date}</div>
     </AbsoluteFill>
   );
 };
 
-// 상단 고정: 브랜드·꼬리표 줄 + 오늘의 제목 (인트로가 끝나면 위에서 내려옴)
+// 상단 고정: 꼬리표·날짜 줄 + 키워드 제목 한 줄 (주제어 · 핵심 숫자 · 보조). 인트로가 끝나면 위에서 내려옴
 const Header: React.FC<{ p: ShortProps }> = ({ p }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const c = cardOf(p);
   const s = spring({ frame: f, fps, config: theme.spring.smooth });
   const breathe = Math.sin(f / 30) * 2;
+  const long = (c.kw + (c.hit || "") + (c.sub || "")).length > 16;
   return (
     <div style={{ position: "absolute", left: 80, right: 80, top: 200, fontFamily: theme.font,
       opacity: s, transform: `translateY(${interpolate(s, [0, 1], [-40, 0]) + breathe}px)` }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 18 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 16 }}>
         <div style={{ background: C.up, color: "#fff", fontSize: 32, fontWeight: 900, padding: "6px 20px", borderRadius: 10 }}>{p.tag}</div>
         <div style={{ color: C.textDim, fontSize: 32, fontWeight: 700 }}>{p.series} · {p.date}</div>
       </div>
-      <div style={{ color: C.text, fontSize: p.title.length > 16 ? 70 : 80, fontWeight: 900, letterSpacing: -2, lineHeight: 1.15, wordBreak: "keep-all" }}>
-        <Hl t={p.title} />
+      <div style={{ display: "flex", alignItems: "baseline", flexWrap: "wrap", columnGap: 22, rowGap: 0, fontWeight: 900, letterSpacing: -2, lineHeight: 1.1 }}>
+        <span style={{ color: C.text, fontSize: long ? 76 : 88 }}>{c.kw}</span>
+        {c.hit ? <span style={{ color: C.hero, fontSize: long ? 76 : 88 }}>{c.hit}</span> : null}
+        {c.sub ? <span style={{ color: C.textDim, fontSize: long ? 52 : 58, fontWeight: 800 }}>{c.sub}</span> : null}
       </div>
     </div>
   );

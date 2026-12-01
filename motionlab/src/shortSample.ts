@@ -7,7 +7,7 @@ const W = (t: number, s: string, seg: number): [number, number, string, number][
 };
 export const shortSample: ShortProps = {
   total: 16, hook: 1.3, outro: 1.6,
-  title: "코스피 [6% 폭등] 5,221 마감", tag: "국내 증시", series: "국내 증시 마감", date: "12월 1일 (월)", brand: "경제원픽",
+  title: "코스피 [6% 폭등] 5,221 마감", card: { kw: "코스피", hit: "+6% 폭등", sub: "5,221 마감" }, tag: "국내 증시", series: "국내 증시 마감", date: "12월 1일 (월)", brand: "경제원픽",
   sources: ["Yahoo Finance", "연합뉴스", "DART 공시"], slogan: "평일 오후 5시 국내 증시 정리",
   scenes: [
     { type: "counter", from: 0, to: 4.2, label: "코스피 종가", value: "5,221.40", change: "+6.02%", dir: "up" },

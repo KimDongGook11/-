@@ -211,6 +211,53 @@ def _kdate():
     return f"{d.month}월 {d.day}일 ({'월화수목금토일'[d.weekday()]})"
 
 
+def _title_fallback(hook_title):
+    """제목 문장 → 키워드 카드 (AI 실패 시). "미국 금리 [0.25%p 인하], 내 대출은?" → 미국 금리 / 0.25%p 인하 / 내 대출은?"""
+    t = _safe(hook_title or "")
+    m = re.search(r"\[([^\]]+)\]", t)
+    if m:
+        kw, hit, sub = t[:m.start()], m.group(1), t[m.end():]
+    else:
+        parts = re.split(r"[,·|]", t, maxsplit=1)
+        kw, hit, sub = parts[0], "", parts[1] if len(parts) > 1 else ""
+    clean = lambda x: re.sub(r"\s+", " ", x).strip(" ,.·|!")
+    kw, hit, sub = clean(re.split(r"[,·|]", kw)[0]), clean(hit), clean(sub)
+    sub = clean(re.sub(r"^(으로|로|이|가|은|는|을|를|의|에|와|과)(?=\s|$)", "", sub))   # 강조 뒤에 붙은 조사
+    if len(sub) < 3:
+        sub = ""
+    if not kw:   # "[사이드카]가 뭐길래" → 사이드카 / 뭐길래
+        kw, hit = hit, ""
+    if len(kw.split()) > 3:
+        kw = " ".join(kw.split()[:3])
+    return {"kw": kw[:10], "hit": hit[:12], "sub": sub[:10] if len(sub) <= 10 else ""}
+
+
+def title_card(sc):
+    """화면 제목 = 키워드 카드 (2026-12-02 사용자: 문장 나열이 아니라 핵심 키워드로).
+    kw 주제어 / hit 핵심 숫자·변화(가장 크게) / sub 보조. 숫자는 제목·대본에 실제로 있는 것만."""
+    hook = sc.get("hook_title", "")
+    body = " ".join(s["text"] for s in sc.get("segments", [])[:6])
+    prompt = f"""경제 쇼츠 영상 화면 맨 위에 띄울 '키워드 제목 카드'를 만들어. 문장이 아니라 키워드로.
+- kw: 주제어 2~6자 (기업·지수·제도 이름, 예: "코스피", "엔비디아", "미국 금리", "전세")
+- hit: 핵심 숫자나 변화 2~9자, 가장 크게 보일 부분 (예: "+6% 폭등", "0.25%p 인하", "20.8배", "6억 돌파"). 숫자가 없으면 핵심 단어 (예: "공급 과잉")
+- sub: 보조 키워드 0~8자 (예: "5,221 마감", "내 대출은?", "1998년"). 없으면 빈 문자열
+- 숫자는 아래 제목·대본에 있는 숫자만 그대로. 조사·어미로 끝나는 문장 금지.
+제목: {hook}
+대본: {body[:600]}
+JSON으로만: {{"kw": "...", "hit": "...", "sub": "..."}}"""
+    try:
+        d = llm.ask_json(prompt, temperature=0.2)
+        card = {k: _safe(str(d.get(k) or "")).strip() for k in ("kw", "hit", "sub")}
+        allowed = _digits(hook) + _digits(body)
+        if not card["kw"] or any(_digits(card[k]) and _digits(card[k]) not in allowed for k in ("hit", "sub")) \
+                or len(card["kw"]) > 10 or len(card["hit"]) > 12 or len(card["sub"]) > 12:
+            raise ValueError(f"규칙 위반: {card}")
+        return card
+    except Exception as e:
+        print(f"  [모션] 키워드 제목 만들기 실패 → 제목에서 뽑음: {e}")
+        return _title_fallback(hook)
+
+
 def render_full(sc, scenes, words, total, hook, outro, narration, sfx, sources, out, series="news", bgm=None):
     """세로 1080×1920 전체를 Remotion으로 렌더 (내레이션·효과음 포함). 실패하면 None."""
     run_dir = ROOT / "public" / "run"
@@ -226,7 +273,7 @@ def render_full(sc, scenes, words, total, hook, outro, narration, sfx, sources, 
     from . import pending
     props = {
         "total": round(total, 3), "hook": hook, "outro": outro,
-        "title": _safe(sc.get("hook_title", "")), "tag": _safe(sc.get("tag") or pending.LABEL.get(series, "경제원픽")),
+        "title": _safe(sc.get("hook_title", "")), "card": title_card(sc), "tag": _safe(sc.get("tag") or pending.LABEL.get(series, "경제원픽")),
         "series": pending.LABEL.get(series, "경제원픽"), "date": _kdate(), "brand": config.BRAND_NAME,
         "scenes": scenes, "words": [[round(a, 3), round(b, 3), _safe(w), int(g)] for a, b, w, g in words],
         "sources": [_safe(x) for x in sources][:3], "slogan": SLOGAN.get(series, ""),
