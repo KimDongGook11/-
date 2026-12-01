@@ -192,3 +192,53 @@ def apply(bg, motion, start, ranges, workdir):
          "-map", "[v]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out],
         timeout=900)
     return out
+
+
+# ---------------- 화면 전체 모션 그래픽 (2026-12-01 사용자 결정: 배경 영상 대신 화면 전체를 모션으로) ----------------
+SLOGAN = {"us": "평일 아침 7시 미국 증시 정리", "kr": "평일 오후 5시 국내 증시 정리", "news": "오늘의 경제 이슈 딱 하나",
+          "history": "주말 저녁 6시 그때 그 결정", "re": "토요일 주간 부동산", "term": "1분 경제 용어"}
+
+
+def full_enabled(series):
+    """화면 전체 모션 사용 여부 (Variables MOTION_FULL_SERIES, 기본: 세로 쇼츠 전부). Remotion 준비 안 됐으면 False."""
+    on = [x.strip() for x in config.env("MOTION_FULL_SERIES", "us,kr,news,re,term,history").split(",") if x.strip()]
+    return series in on and (ROOT / "node_modules").exists() and shutil.which("npx") is not None
+
+
+def _kdate():
+    import datetime as dt
+    d = dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+    return f"{d.month}월 {d.day}일 ({'월화수목금토일'[d.weekday()]})"
+
+
+def render_full(sc, scenes, words, total, hook, outro, narration, sfx, sources, out, series="news", bgm=None):
+    """세로 1080×1920 전체를 Remotion으로 렌더 (내레이션·효과음 포함). 실패하면 None."""
+    run_dir = ROOT / "public" / "run"
+    if run_dir.exists():
+        shutil.rmtree(run_dir)
+    run_dir.mkdir(parents=True)
+    def put(src, name):
+        if not src:
+            return None
+        dst = run_dir / (name + Path(str(src)).suffix)
+        shutil.copy(src, dst)
+        return f"run/{dst.name}"
+    from . import pending
+    props = {
+        "total": round(total, 3), "hook": hook, "outro": outro,
+        "title": _safe(sc.get("hook_title", "")), "tag": _safe(sc.get("tag") or pending.LABEL.get(series, "경제원픽")),
+        "series": pending.LABEL.get(series, "경제원픽"), "date": _kdate(), "brand": config.BRAND_NAME,
+        "scenes": scenes, "words": [[round(a, 3), round(b, 3), _safe(w), int(g)] for a, b, w, g in words],
+        "sources": [_safe(x) for x in sources][:3], "slogan": SLOGAN.get(series, ""),
+        "audio": put(narration, "narration"), "sfx": put(sfx, "sfx"), "bgm": put(bgm, "bgm"),
+    }
+    pf = run_dir / "props.json"
+    pf.write_text(json.dumps(props, ensure_ascii=False), "utf-8")
+    try:
+        run(["npx", "remotion", "render", "src/index.ts", "Short", str(Path(out).resolve()), f"--props={pf.resolve()}",
+             "--codec=h264", "--crf=18", "--concurrency=4", "--log=error"],
+            timeout=max(1200, int(total * 25)), cwd=ROOT)
+    except Exception as e:
+        print(f"  [모션] 전체 화면 렌더 실패 → 기존 방식으로: {e}")
+        return None
+    return out if Path(out).exists() and Path(out).stat().st_size > 50000 else None

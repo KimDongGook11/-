@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .env
 assets/fonts/
+motionlab/node_modules/
+motionlab/out/
+motionlab/public/run/
+motionlab/package-lock.json

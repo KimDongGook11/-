@@ -381,7 +381,7 @@ def make_reel(series="news", offline=False):
         job = RERENDER
         sc, sources, meta = job["script"], job.get("sources", []), job.get("meta", {})
         print(f"같은 대본으로 영상만 다시 제작: {sc.get('hook_title')} (문장 {len(sc['segments'])}개)")
-        dur, info = produce.short(sc, work / "short", out, sources, offline=offline,
+        dur, info = produce.short(sc, work / "short", out, sources, offline=offline, series=series,
                                   motion_on=_motion(series))
         info["range"] = (70, 110)
         return {"id": rid, "series": series, "created_at": now.isoformat(), "video": str(out), "script": sc,
@@ -393,7 +393,7 @@ def make_reel(series="news", offline=False):
         else:
             sc, sources, meta = _news_script(focus=series if series in ("kr", "us", "re") else "global")
         print("영상 제작 (세로 릴스)")
-        dur, info = produce.short(sc, work / "short", out, sources, offline=offline, motion_on=_motion(series))
+        dur, info = produce.short(sc, work / "short", out, sources, offline=offline, motion_on=_motion(series), series=series)
         info["range"] = (70, 110)   # 오늘의 원픽 = 약 1분 30초 (2026-11-17 사용자 결정)
         return {"id": rid, "series": series, "created_at": now.isoformat(), "video": str(out), "script": sc,
                 "sources": sources, "caption": build_caption(sc, sources, series), "duration": round(dur, 1),
@@ -403,7 +403,7 @@ def make_reel(series="news", offline=False):
         sc, sources, meta = (SAMPLE, ["위키백과"], {"title_en": "sample", "topic": "sample", "term": "샘플"}) if offline \
             else _term_script()
         print("영상 제작 (세로 쇼츠, 30~40초)")
-        dur, info = produce.short(sc, work / "short", out, sources, offline=offline)
+        dur, info = produce.short(sc, work / "short", out, sources, offline=offline, series=series)
         info["range"] = (25, 60)
         return {"id": rid, "series": series, "created_at": now.isoformat(), "video": str(out), "script": sc,
                 "sources": sources, "caption": build_caption(sc, sources, "history"), "duration": round(dur, 1),
@@ -454,7 +454,7 @@ def make_reel(series="news", offline=False):
     if not ssc:   # 장편만 (유튜브 전용)
         return {**base, "video": None, "script": lsc, "long_only": True}
     print("영상 제작 ② 60초 릴스 (세로)")
-    sdur, sinfo = produce.short(ssc, work / "short", out, sources, offline=offline, chart_opts=copt)
+    sdur, sinfo = produce.short(ssc, work / "short", out, sources, offline=offline, chart_opts=copt, series=series)
     sinfo["range"] = (80, 140)   # 그때 그 결정 쇼츠 = 약 1분 40초~2분 (11/29 사용자 결정: 풍성한 설명)
     return {**base, "video": str(out), "script": ssc, "caption": build_caption(ssc, sources, series),
             "duration": round(sdur, 1), "qc": qc.check(out, sinfo, ssc, offline=offline)}

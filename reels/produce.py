@@ -97,10 +97,40 @@ def number_word_time(value, text, words, seg):
     return seg_words[0][0] if seg_words else None
 
 
-def short(sc, workdir, out, sources, offline=False, chart_opts=None, motion_on=False):
+def short_full_motion(sc, workdir, out, sources, series, offline=False):
+    """화면 전체 모션 그래픽 쇼츠 (2026-12-01). 성공하면 (길이초, 정보), 실패하면 None → 기존 방식으로."""
+    from . import motion
+    workdir.mkdir(parents=True, exist_ok=True)
+    segs = sc["segments"]
+    narration, durs, words = tts.synthesize([s["text"] for s in segs], workdir, tail=OUTRO_S)
+    total = sum(durs)
+    starts = _starts(durs)
+    try:
+        scenes = motion.plan(sc, starts, durs, words, HOOK, total - OUTRO_S, number_word_time)
+    except Exception as e:
+        print(f"  [모션] 장면 계획 실패 → 기존 방식으로: {e}")
+        return None
+    if not scenes:
+        return None
+    fx = [(HOOK, "whoosh", 0.18)] + [(HOOK + x["from"] + 0.02, "pop", 0.2) for x in scenes[1:]] + [(total - OUTRO_S, "whoosh", 0.2)]
+    sfx = render.build_sfx(fx, total, workdir / "sfx.wav")
+    print(f"  [모션] 화면 전체 모션 그래픽으로 렌더 ({total:.1f}초, 장면 {len(scenes)}개)")
+    got = motion.render_full(sc, scenes, words, total, HOOK, OUTRO_S, narration, sfx, sources, out, series=series, bgm=_bgm())
+    if not got:
+        return None
+    return total, {"shots": [], "words": len(words), "kind": "short", "motion": "full"}
+
+
+def short(sc, workdir, out, sources, offline=False, chart_opts=None, motion_on=False, series=None):
     """세로 릴스 (레이아웃 A). 반환: (길이초, 품질 점검용 정보)
     motion_on: 가운데 카드 안을 모션 그래픽으로 대체 (레이아웃은 그대로, 2026-11-25)"""
     W, H = 1080, 1920
+    if series and not offline:
+        from . import motion
+        if motion.full_enabled(series):
+            got = short_full_motion(sc, workdir / "full", out, sources, series)
+            if got:
+                return got
     workdir.mkdir(parents=True, exist_ok=True)
     segs = sc["segments"]
     narration, durs, words = tts.synthesize([s["text"] for s in segs], workdir, tail=OUTRO_S)
