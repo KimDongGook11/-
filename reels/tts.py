@@ -206,8 +206,24 @@ def align_to_script(ws, text):
     return out
 
 
+# 영문 회사명을 음성 엔진이 알파벳으로 읽는 문제 (12/1 'NAVER'를 '엔에이브이이알'로) → 음성에만 한글 발음으로 바꿔 보냄 (자막은 그대로)
+SPEAK = {"NAVER": "네이버", "Naver": "네이버", "POSCO": "포스코", "KAKAO": "카카오", "Kakao": "카카오",
+         "COUPANG": "쿠팡", "Coupang": "쿠팡", "HYBE": "하이브", "KRAFTON": "크래프톤", "CJ ENM": "씨제이 이엔엠",
+         "NVIDIA": "엔비디아", "Nvidia": "엔비디아", "TSMC": "티에스엠씨", "OpenAI": "오픈에이아이",
+         "Alphabet": "알파벳", "Amazon": "아마존", "Tesla": "테슬라", "Apple": "애플", "Microsoft": "마이크로소프트",
+         "Meta": "메타", "Google": "구글", "Netflix": "넷플릭스", "Intel": "인텔", "Broadcom": "브로드컴"}
+
+
+def speak_text(text):
+    import re
+    for k in sorted(SPEAK, key=len, reverse=True):
+        text = re.sub(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", SPEAK[k], text)
+    return text
+
+
 def _one(text, out_mp3, engine, prev="", nxt="", voice=None):
     """음성 한 문장 → (오디오 파일, 단어 타이밍 또는 None). voice: 이 문장만 다른 목소리(타입캐스트 이름 또는 ID)"""
+    text, prev, nxt = speak_text(text), speak_text(prev), speak_text(nxt)
     if engine == "typecast":
         last = None
         vid = None
