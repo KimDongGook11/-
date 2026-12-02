@@ -18,7 +18,19 @@ VIDEO_METRICS = ["views", "engagedViews", "estimatedMinutesWatched", "averageVie
 BASIC = ["views", "estimatedMinutesWatched", "averageViewDuration", "averageViewPercentage", "likes", "subscribersGained"]
 
 
+def _diag():
+    """진단용 (비밀값은 출력하지 않음): 어떤 클라이언트·토큰을 쓰는지."""
+    own = bool(config.env("YT_ANALYTICS_CLIENT_ID"))
+    cid = (config.env("YT_ANALYTICS_CLIENT_ID") or config.env("YT_CLIENT_ID") or "").strip()
+    sec = bool(config.env("YT_ANALYTICS_CLIENT_SECRET"))
+    rt = (config.env("YT_ANALYTICS_REFRESH_TOKEN") or "").strip()
+    print(f"  [분석 진단] Client ID: {'분석 전용(YT_ANALYTICS_CLIENT_ID)' if own else '업로드용(YT_CLIENT_ID)'} "
+          f"{cid.split('-')[0] if cid else '(없음)'}-… / Secret: {'분석 전용' if sec else '업로드용'} / "
+          f"분석 토큰: {'있음(' + str(len(rt)) + '자)' if rt else '없음 → 업로드 토큰으로 시도'}")
+
+
 def _token():
+    _diag()
     rt = (config.env("YT_ANALYTICS_REFRESH_TOKEN") or config.env("YT_REFRESH_TOKEN") or "").strip()
     r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
         # 분석 토큰을 받은 OAuth 클라이언트가 업로드용과 다르면 YT_ANALYTICS_CLIENT_ID/SECRET로 따로 (없으면 업로드용)
