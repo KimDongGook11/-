@@ -68,13 +68,15 @@ VOICE_BY_SERIES = {
     "term": lambda: config.env("TYPECAST_VOICE_TERM") or config.env("TYPECAST_VOICE_NEWS", DAY_VOICE),
     "re": lambda: config.env("TYPECAST_VOICE_RE") or config.env("TYPECAST_VOICE_NEWS", DAY_VOICE),
     "us": lambda: config.env("TYPECAST_VOICE_US") or config.env("TYPECAST_VOICE_NEWS", DAY_VOICE),
-    "kr": lambda: config.env("TYPECAST_VOICE_KR") or config.env("TYPECAST_VOICE_NEWS", DAY_VOICE),
+    # 2026-12-02 사용자 결정: 오전(07:00 미국 마감) = 서현, 오후·저녁(17:00 국내 마감, 주말 그때 그 결정) = 필재
+    "kr": lambda: config.env("TYPECAST_VOICE_KR", PILJAE),
     # 예전 TYPECAST_VOICE 변수는 보지 않음: 다른 목소리가 남아 있어도 그때 그 결정은 필재로
     "history": lambda: config.env("TYPECAST_VOICE_HISTORY", PILJAE),
 }
 # 타입캐스트가 실패해 무료 음성(edge)으로 대체될 때도 같은 성별로: 평일 = 선희(여), 그때 그 결정 = 인준(남)
-EDGE_BY_SERIES = {"history": lambda: config.env("EDGE_VOICE_HISTORY", "ko-KR-InJoonNeural")}
-GEMINI_BY_SERIES = {"history": "Charon"}
+EDGE_BY_SERIES = {"history": lambda: config.env("EDGE_VOICE_HISTORY", "ko-KR-InJoonNeural"),
+                  "kr": lambda: config.env("EDGE_VOICE_KR", "ko-KR-InJoonNeural")}
+GEMINI_BY_SERIES = {"history": "Charon", "kr": "Charon"}
 
 
 # 대담 특집처럼 한 영상에 목소리가 둘일 때: 타입캐스트 이름 → 대체용 edge 목소리(같은 성별)
