@@ -66,8 +66,28 @@ def _videos(tok, start, end):
     return [], []
 
 
+OUR_CHANNEL = "UCJIaiq4twUVe61Tof8NT3aQ"   # 경제원픽 (@econonepick)
+
+
+def _check_channel(tok):
+    """토큰이 어느 채널 것인지 확인 (토큰에 youtube.readonly 범위도 있을 때만 가능). 다른 채널이면 중단."""
+    r = requests.get("https://www.googleapis.com/youtube/v3/channels", params={"part": "snippet", "mine": "true"},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    if r.status_code != 200:
+        print("  [분석 진단] 채널 확인 건너뜀 (토큰에 youtube.readonly 범위 없음)")
+        return
+    items = r.json().get("items", [])
+    if not items:
+        raise RuntimeError("이 토큰에 연결된 유튜브 채널이 없음 → Playground에서 채널(브랜드 계정)을 다시 고르세요")
+    ch = items[0]
+    print(f"  [분석 진단] 토큰의 채널: {ch['snippet']['title']} ({ch['id']})")
+    if ch["id"] != OUR_CHANNEL:
+        raise RuntimeError(f"다른 채널의 토큰이에요({ch['snippet']['title']}). Playground에서 경제원픽 채널을 골라 다시 받아 주세요")
+
+
 def collect(days=28):
     tok = _token()
+    _check_channel(tok)
     end = dt.date.today()
     start = end - dt.timedelta(days=days)
     s, e = start.isoformat(), end.isoformat()
