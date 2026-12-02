@@ -105,6 +105,11 @@ def main():
     print(f"{snap['channel']}: 구독자 {snap['subscribers']}, 총 조회수 {snap['total_views']}, 영상 {len(snap['videos'])}개")
     for v in snap["videos"][:15]:
         print(f"  {v['published'][:10]} [{v['kind']}] {v['views']:>6}회 👍{v['likes']} 💬{v['comments']}  {v['title'][:50]}")
+    try:   # 분석 데이터(시청 지속률·유입 경로). 토큰에 분석 권한이 없으면 건너뜀
+        from . import analytics
+        analytics.main()
+    except Exception as e:
+        print(f"  [분석] 건너뜀 (분석 전용 토큰 YT_ANALYTICS_REFRESH_TOKEN 확인): {str(e)[:200]}")
 
 
 if __name__ == "__main__":
