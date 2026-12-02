@@ -21,10 +21,14 @@ BASIC = ["views", "estimatedMinutesWatched", "averageViewDuration", "averageView
 def _token():
     rt = (config.env("YT_ANALYTICS_REFRESH_TOKEN") or config.env("YT_REFRESH_TOKEN") or "").strip()
     r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
-        "client_id": (config.env("YT_CLIENT_ID") or "").strip(), "client_secret": (config.env("YT_CLIENT_SECRET") or "").strip(),
+        # 분석 토큰을 받은 OAuth 클라이언트가 업로드용과 다르면 YT_ANALYTICS_CLIENT_ID/SECRET로 따로 (없으면 업로드용)
+        "client_id": (config.env("YT_ANALYTICS_CLIENT_ID") or config.env("YT_CLIENT_ID") or "").strip(),
+        "client_secret": (config.env("YT_ANALYTICS_CLIENT_SECRET") or config.env("YT_CLIENT_SECRET") or "").strip(),
         "refresh_token": rt, "grant_type": "refresh_token"})
     if r.status_code != 200:
-        raise RuntimeError(f"분석 토큰 갱신 실패: {r.text[:300]}")
+        hint = (" → 토큰을 받은 OAuth 클라이언트와 Client ID/Secret이 다름. YT_ANALYTICS_CLIENT_ID·YT_ANALYTICS_CLIENT_SECRET에 "
+                "OAuth Playground에서 쓴 값을 넣어 주세요" if "unauthorized_client" in r.text or "invalid_client" in r.text else "")
+        raise RuntimeError(f"분석 토큰 갱신 실패: {r.text[:200]}{hint}")
     return r.json()["access_token"]
 
 
