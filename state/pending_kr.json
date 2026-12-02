@@ -1,0 +1,94 @@
+{
+  "id": "k20261202-173445",
+  "series": "kr",
+  "created_at": "2026-12-02T17:34:45.442529+09:00",
+  "video": "/home/runner/work/-/-/output/reel_k20261202-173445.mp4",
+  "sources": [
+    "Yahoo Finance",
+    "알파경제",
+    "연합뉴스",
+    "연합뉴스TV",
+    "전자신문",
+    "머니투데이",
+    "노컷뉴스",
+    "잡포스트",
+    "DART 공시"
+  ],
+  "caption": "오늘 코스피는 미국 반도체 시장 강세와 외국인 순매수에 힘입어 1.22% 상승 마감했습니다! 📈\n\n자세한 증시 소식을 확인해 보세요.\n\n#경제원픽 #코스피 #삼성전자 #SK하이닉스 #증시마감 #주식뉴스\n\n📰 출처: Yahoo Finance, 알파경제, 연합뉴스\n🎞 영상: Pixabay\n🤖 이 콘텐츠는 AI로 제작되었으며 투자 권유가 아닙니다.\n\n#경제원픽 #코스피 #삼성전자 #SK하이닉스 #증시마감 #주식뉴스",
+  "duration": 60.5,
+  "qc": {
+    "ok": false,
+    "items": [
+      [
+        "길이",
+        false,
+        "61초 (권장 70~110초)"
+      ],
+      [
+        "화면 끊김",
+        true,
+        "없음"
+      ],
+      [
+        "규격",
+        true,
+        "1080×1920"
+      ],
+      [
+        "자막",
+        true,
+        "단어 92개"
+      ],
+      [
+        "검은 화면",
+        true,
+        "없음"
+      ],
+      [
+        "멈춘 화면",
+        true,
+        "없음"
+      ]
+    ]
+  },
+  "title_en": "[마감] 코스피, 美 반도체 훈풍에 1.22% 상승…닷새째 올라 5340선",
+  "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NRUdpZFlLVWl6SUVmenJCRk0zdTM1V0NzVXlUSTJMQ3l6WXR4aGZVVUJVaXR1ZkhJUW1HR0x0M2hfTXpiTFlYRGZ5T185QTA4SFQ5b2UweUVJcWRQOFl2cUMyLXZkenNPTFFrVjZB?oc=5",
+  "topic": "미국 반도체 시장 강세에 힘입은 국내 대형 반도체주 상승세",
+  "links": [
+    "https://finance.yahoo.com",
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTE9NRUdpZFlLVWl6SUVmenJCRk0zdTM1V0NzVXlUSTJMQ3l6WXR4aGZVVUJVaXR1ZkhJUW1HR0x0M2hfTXpiTFlYRGZ5T185QTA4SFQ5b2UweUVJcWRQOFl2cUMyLXZkenNPTFFrVjZB?oc=5",
+    "https://www.yna.co.kr/view/AKR20261202140400008",
+    "https://www.yna.co.kr/view/AKR20261202038900008",
+    "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9sRjdkUkFtd0FTamhWSWpNem9NT2xpNTI2Y1locXFsbm5PZjVhaGRUUGlrZ1RyNk40amd3TWtXV2lPdmRGQkc1RWh6djBJanpLUHFDZmJ5S3F0Z2w0RUQ1Mmk5c2pFRzA?oc=5",
+    "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5wZW1pSmRyZDlaVVhvUTRKaXhSejA2enU4V2lrdzBQeUU4cm9DM0NyUm1mek9TTGhpZVRuMDFyQlhPeV81VWJMRS01dVFKZw?oc=5",
+    "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1BVmxySzZzbE9XclJuOXVLT19BZGdON2llZlJUYnN1UU5HOGZacjZFNEV5dFFhb3VoaXVkUjdsVjlHY2IyMnVmTkZRYndXRjFwUVNTNWpWQUYzd1BCbnV4UU5UY2RRNUlH0gFuQVVfeXFMT0N2WDh3RVZjVG1BRVAxaE9pMmhTNUVBOC1kWmJwNUU0WHRFWmpPeEllOFRmUXh5aF9zd1hBV0xuVm1YOG1fMC1qanhxZjE3NTAzZGhPMmd6NHhFaUFwNlZYWTFXaHFDM1ZvalpYdnc?oc=5",
+    "https://news.google.com/rss/articles/CBMiVEFVX3lxTE43S19xUDRHNVpqYXlPekpDZlVUOTd4TjlVMUpxR0NEM2FXRDlVSndLQm43eGdUaFRKN3VTZ2QxdTUtdjJvR1VVclF3THpnSXh0YjVrTw?oc=5",
+    "https://news.google.com/rss/articles/CBMibkFVX3lxTE1oZlY3ME1WUG1BaHZPWDRkUGFLUDl4RDB5dEZBYTFDNzFvRnk5YVkxNExVMkdobTY4aDNRTlNETk9vWTVpdHhEQ3Z3UzhMV0lJX2VLNnJKWGpxSzNpa2J4Sk1BZ2k4T0MyampxdVpn0gFyQVVfeXFMUGduTHM5NWJxcFJzdVFXWk1jZmhFZE9aRGFRZDQxclF3WWs3bmZOY3MzSWNpWktMZVJfd08xallWREhIWTRGb0MwRnN2QXRVeUQ3enY5NWFrNkcycEc0VF9ySEJyVmN4enlxYW9qa0JNdUl3?oc=5",
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000333",
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000339"
+  ],
+  "kr": true,
+  "release_tag": "reel-k20261202-173445",
+  "cover_name": "cover.jpg",
+  "tg_message_id": 614,
+  "sent_at": "2026-12-02T08:42:06.064160+00:00",
+  "hook_title": "코스피 [1.22% 상승], 5거래일 연속 상승",
+  "tag": "증시마감",
+  "hashtags": [
+    "#경제원픽",
+    "#코스피",
+    "#삼성전자",
+    "#SK하이닉스",
+    "#증시마감",
+    "#주식뉴스"
+  ],
+  "brand": "",
+  "yt_title": "코스피 1.22% 상승, 반도체 훈풍에 5거래일 연속 올라",
+  "title_tags": [
+    "#코스피",
+    "#SK하이닉스",
+    "#경제뉴스"
+  ],
+  "question": "반도체주 상승세가 내일도 이어질까요? 여러분은 어떻게 생각하세요?",
+  "waiting_until": "2026-12-02T09:03:06.064739+00:00"
+}
