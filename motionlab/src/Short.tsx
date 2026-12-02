@@ -64,7 +64,8 @@ const Vignette: React.FC = () => (
 const cardOf = (p: ShortProps) => p.card && p.card.kw ? p.card
   : { kw: p.title.replace(/[\[\]]/g, ""), hit: "", sub: "" };
 
-// 인트로: 꼬리표 → 주제어 → 핵심 숫자(가장 크게, 노랑) → 보조, 각자 차례로. 끝에서 빠르게 퇴장
+// 인트로: 0프레임부터 주제 키워드가 다 보임 (첫 화면이 검으면 피드·썸네일에서 손해, 2026-12-02 사용자 요청).
+// 움직임은 투명→등장이 아니라 크기·위치가 자리 잡는 방식으로 차례로. 끝에서 빠르게 퇴장
 const Intro: React.FC<{ p: ShortProps; len: number }> = ({ p, len }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -79,15 +80,15 @@ const Intro: React.FC<{ p: ShortProps; len: number }> = ({ p, len }) => {
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 70px", fontFamily: theme.font, textAlign: "center",
       opacity: 1 - out, transform: `scale(${1 + out * 0.08})` }}>
       <div style={{ background: C.hero, color: "#111", fontSize: 44, fontWeight: 900, padding: "10px 32px", borderRadius: 999,
-        transform: `scale(${0.4 + 0.6 * pill})`, opacity: pill, marginBottom: 40 }}>{p.tag}</div>
+        transform: `scale(${0.88 + 0.12 * pill})`, marginBottom: 40 }}>{p.tag}</div>
       <div style={{ color: C.text, fontSize: c.hit ? 110 : 150, fontWeight: 900, letterSpacing: -3, lineHeight: 1.05, wordBreak: "keep-all",
-        opacity: a, transform: `translateY(${interpolate(a, [0, 1], [50, 0])}px)` }}>{c.kw}</div>
+        transform: `translateY(${interpolate(a, [0, 1], [16, 0])}px)` }}>{c.kw}</div>
       {c.hit ? <div style={{ color: C.hero, fontSize: hitSize, fontWeight: 900, letterSpacing: -6, lineHeight: 1.05, marginTop: 6, whiteSpace: "nowrap",
-        opacity: b, transform: `scale(${interpolate(b, [0, 1], [0.6, 1])})`, textShadow: `0 0 60px ${C.glow}` }}>{c.hit}</div> : null}
+        transform: `scale(${interpolate(b, [0, 1], [1.14, 1])})`, textShadow: `0 0 60px ${C.glow}` }}>{c.hit}</div> : null}
       {c.sub ? <div style={{ color: C.textDim, fontSize: 64, fontWeight: 800, marginTop: 18, letterSpacing: -1,
-        opacity: d, transform: `translateY(${interpolate(d, [0, 1], [24, 0])}px)` }}>{c.sub}</div> : null}
+        transform: `translateY(${interpolate(d, [0, 1], [12, 0])}px)` }}>{c.sub}</div> : null}
       <div style={{ marginTop: 40, color: "rgba(255,255,255,0.5)", fontSize: 34, fontWeight: 700,
-        opacity: interpolate(f, [14, 24], [0, 1], { ...clamp, easing: theme.ease.out }) }}>{p.date}</div>
+        }}>{p.date}</div>
     </AbsoluteFill>
   );
 };
