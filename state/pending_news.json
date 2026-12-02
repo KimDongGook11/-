@@ -1,0 +1,87 @@
+{
+  "id": "n20261202-100542",
+  "series": "news",
+  "created_at": "2026-12-02T10:05:42.098521+09:00",
+  "video": "/home/runner/work/-/-/output/reel_n20261202-100542.mp4",
+  "sources": [
+    "The New York Times",
+    "CNBC",
+    "Yahoo Finance",
+    "CBS News",
+    "MarketWatch",
+    "Reuters",
+    "Financial Times"
+  ],
+  "caption": "투자의 전설 워런 버핏이 향년 96세로 세상을 떠났습니다. 60여 년 동안 연평균 20%에 가까운 수익률을 올리며 가치 투자의 대명사로 불렸는데요.\n\n버핏이 남긴 가치 투자 철학과 90/10 포트폴리오 원칙은 전 세계 투자자들에게 변함없는 이정표가 되어줄 것입니다.\n\n📰 출처: The New York Times, CNBC, Yahoo Finance\n🎞 영상: Pixabay\n🤖 이 콘텐츠는 AI로 제작되었으며 투자 권유가 아닙니다.\n\n#워런버핏 #버크셔해서웨이 #가치투자 #미국주식 #경제뉴스",
+  "duration": 73.2,
+  "qc": {
+    "ok": true,
+    "items": [
+      [
+        "길이",
+        true,
+        "73초"
+      ],
+      [
+        "화면 끊김",
+        true,
+        "없음"
+      ],
+      [
+        "규격",
+        true,
+        "1080×1920"
+      ],
+      [
+        "자막",
+        true,
+        "단어 152개"
+      ],
+      [
+        "검은 화면",
+        true,
+        "없음"
+      ],
+      [
+        "멈춘 화면",
+        true,
+        "없음"
+      ]
+    ]
+  },
+  "title_en": "Warren Buffett, Billionaire Investor of Berkshire Hathaway, Dies at 96",
+  "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3eWl5OUl4RmNmbjlMOUlDUS1qeGhTWFUwQW5FZVVkRlJrMG5STVk5SlkwZHZrRjl1ZXpLSFFVbWJvci1TZVJKMVpXRnpkbDNRS3czMl9OalpwaTA5akt0dFVVbXNGNHB2anVCcVlPcjc3dHU4OEM0?oc=5",
+  "topic": "Warren Buffett, legendary investor and Berkshire Hathaway chairman, dies at age 96",
+  "links": [
+    "https://news.google.com/rss/articles/CBMid0FVX3lxTFB3eWl5OUl4RmNmbjlMOUlDUS1qeGhTWFUwQW5FZVVkRlJrMG5STVk5SlkwZHZrRjl1ZXpLSFFVbWJvci1TZVJKMVpXRnpkbDNRS3czMl9OalpwaTA5akt0dFVVbXNGNHB2anVCcVlPcjc3dHU4OEM0?oc=5",
+    "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+    "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOTFNDQjFMQ2JJV2g4TkhGMXpfdGFzdm40anJ1LU5mbDNJNTh4bzN1dEp2QWpVcVVKa242d3Zxb1ZrWVFuenBOZ0FoVEZRanNEZDF4bkdQc3JoMWJPTTJubGgybS0xNE83bWphV2hOZGQ2MlNoTjFBVXFFN2lmQk5KUVBkN2lxZjVRNHZOb1JVSW9qTWlwTkdxMUFKWTNVQXlrQ0tPVl80M1JIMUZIU3JfejIyYjJkaDBzMl9EZU42dmpqb3VtWjR2SlFJRXduR19odXBWdzE4R0YyT1FMRVlWTjdyTWhpZw?oc=5",
+    "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdlhlcFh5dFJXY2V5ZGc5YnJIU2NaRDY3MUc3S0lVS1RmQUtfQklPNW5neEdLcm1RWEN1d1JEWTVZUDdMSWlwV2hQeHhzV1pzZGlXWnR1MnBrVWNlUXZzRVktTWxWVG5mU0kyR3FvY190eklTdzZTQ2Q0R2RHOTZ2dA?oc=5",
+    "https://www.marketwatch.com/story/warren-buffett-the-worlds-best-known-investor-and-former-chairman-of-berkshire-hathaway-dies-at-96-85fa29c9?mod=mw_rss_topstories",
+    "https://news.google.com/rss/articles/CBMitAFBVV95cUxPazVtUmdVX21SUkZxUzBrb096M2hMMUFwNk5fV29maElLSENEakZPZ0RNUy16UG1jcVo4QlZqcXA2bDhnZVdBSDNvOUVzUkoyelRiRkpCUFJ4TzMtZTZrRGRMRVJYQ2V2U2swWXVwSDdxYWc5Zkk3MTNSX1lUaFJGZzUyYWFmSlU2c0U2dng0aXAwQW8wcW5WQTd4NXNZbGsxSmYwN1Q3WnczaFFEanpKMklacXI?oc=5",
+    "https://news.google.com/rss/articles/CBMihAFBVV95cUxQX1FKNEJibklMTkphMjE3aWo5VUFKa0QyOEVISFcydjFsM0JaRDViX3NjaWlRelJXaWRlamF2WUNLeHduWUJ2cFo2R0lXckRDeUxVOThoTE1QaDFQd2tFTkNLSkl4X0U4amNybW1ZQmI2Ty14UFJDVks3eE4tb2NpQTRabTQ?oc=5"
+  ],
+  "kr": false,
+  "release_tag": "reel-n20261202-100542",
+  "cover_name": "cover.jpg",
+  "tg_message_id": 601,
+  "sent_at": "2026-12-02T01:59:04.649826+00:00",
+  "hook_title": "워런 버핏 별세, 수익률 [550만%]",
+  "tag": "해외주식",
+  "hashtags": [
+    "#워런버핏",
+    "#버크셔해서웨이",
+    "#가치투자",
+    "#미국주식",
+    "#경제뉴스"
+  ],
+  "brand": "",
+  "yt_title": "수익률 550만% 기록한 '투자의 신' 워런 버핏 별세, 우리가 배울 투자법은?",
+  "title_tags": [
+    "#워런버핏",
+    "#버크셔해서웨이",
+    "#미국주식"
+  ],
+  "question": "워런 버핏의 90/10 투자법, 직접 시도해 보실 건가요? 여러분은 어떻게 생각하세요?",
+  "waiting_until": "2026-12-02T03:05:04.650539+00:00"
+}
