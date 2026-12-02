@@ -702,6 +702,10 @@ def main():
         config.TTS_ENGINE = "dummy" if config.TTS_ENGINE == "edge" and not _has("edge_tts") else config.TTS_ENGINE
     series = a.series
     slot = None
+    if a.once_per_day and not a.offline and series not in config.AUTO_SERIES:
+        print(f"'{series}'는 자동 제작을 멈춘 시리즈예요(AUTO_SERIES: {','.join(config.AUTO_SERIES)}). 건너뜁니다. "
+              "직접 만들려면 텔레그램 명령을 보내 주세요.")
+        return
     if (series == "news" and a.once_per_day and not a.offline and config.WEEKEND_HISTORY
             and dt.datetime.now(KST).weekday() >= 5):   # 예약 자동 실행만 (주말에 /new로 직접 부르면 원픽)
         # 주말 12:00 자리는 원픽 대신 그때 그 결정 (주말엔 하루 2편: 12:00 + 18:00)
