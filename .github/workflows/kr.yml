@@ -1,8 +1,10 @@
 name: 국내 증시 마감 브리핑 (오후 5시)
 
 on:
-  schedule:
-    - cron: "0 7 * * 1-5"   # 평일 한국시간 16:00 (코스피 마감 15:30 뒤) → 17:00 예약 공개
+  # 2026-12-03 사용자 결정: 경제원픽 영상 자동 제작 전체 멈춤. 다시 켜려면 아래 schedule 두 줄의 # 를 지우고,
+  # reels/config.py AUTO_SERIES 기본값(또는 Variables AUTO_SERIES)에 시리즈를 다시 넣으세요.
+  # schedule:
+  #   - cron: "0 7 * * 1-5"   # 평일 한국시간 16:00 (코스피 마감 15:30 뒤) → 17:00 예약 공개
   workflow_dispatch:
     inputs:
       auto:

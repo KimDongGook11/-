@@ -80,7 +80,8 @@ TOPIC_WAIT = {"us": 15, "kr": 15, "news": 40, "global": 40, "re": 40, "history":
 TOPIC_WAIT_WEEKEND = 15
 # 자동(예약) 제작을 허용하는 시리즈 (2026-12-02 사용자 결정: 하루 아침·저녁만). 목록에 없는 시리즈는 예약·외부 호출 등
 # 어떤 경로로 '자동 실행'이 와도 만들지 않음. 텔레그램 명령(/new 등)으로 직접 만드는 건 언제든 됨.
-AUTO_SERIES = [x.strip() for x in env("AUTO_SERIES", "us,kr,history,talk").split(",") if x.strip()]
+# 2026-12-03 사용자 결정: 자동 제작 전체 멈춤 → 기본값 비움 (예전 값: "us,kr,history,talk")
+AUTO_SERIES = [x.strip() for x in env("AUTO_SERIES", "").split(",") if x.strip()]
 # 채널 핸들 (설명란 구독 링크용). 2026-11-21 핸들 변경 완료 → 기본값. 다르게 쓰려면 Variables에 CHANNEL_HANDLE
 CHANNEL_HANDLE = env("CHANNEL_HANDLE", "@econonepick")
 

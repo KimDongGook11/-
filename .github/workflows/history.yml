@@ -1,8 +1,10 @@
 name: 그때 그 결정 (기업 역사)
 
 on:
-  schedule:
-    - cron: "3 8 * * 0,6"   # 주말(토·일) 한국시간 17:03 제작(공개 1시간 전) → 18:00 예약 공개
+  # 2026-12-03 사용자 결정: 경제원픽 영상 자동 제작 전체 멈춤. 다시 켜려면 아래 schedule 두 줄의 # 를 지우고,
+  # reels/config.py AUTO_SERIES 기본값(또는 Variables AUTO_SERIES)에 시리즈를 다시 넣으세요.
+  # schedule:
+  #   - cron: "3 8 * * 0,6"   # 주말(토·일) 한국시간 17:03 제작(공개 1시간 전) → 18:00 예약 공개
   workflow_dispatch:
     inputs:
       auto:

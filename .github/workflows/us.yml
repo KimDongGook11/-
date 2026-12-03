@@ -1,8 +1,10 @@
 name: 미국 증시 마감 브리핑 (아침 7시)
 
 on:
-  schedule:
-    - cron: "5 21 * * 1-5"   # 화~토 한국시간 06:05 (뉴욕 장 마감 뒤, 07:00 예약 공개). 미국 휴장일은 자동으로 건너뜀
+  # 2026-12-03 사용자 결정: 경제원픽 영상 자동 제작 전체 멈춤. 다시 켜려면 아래 schedule 두 줄의 # 를 지우고,
+  # reels/config.py AUTO_SERIES 기본값(또는 Variables AUTO_SERIES)에 시리즈를 다시 넣으세요.
+  # schedule:
+  #   - cron: "5 21 * * 1-5"   # 화~토 한국시간 06:05 (뉴욕 장 마감 뒤, 07:00 예약 공개). 미국 휴장일은 자동으로 건너뜀
   workflow_dispatch:
     inputs:
       auto:
