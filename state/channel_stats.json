@@ -1,10 +1,32 @@
 {
-  "collected_at": "2026-12-02T21:29:40+00:00",
+  "collected_at": "2026-12-04T01:01:50+00:00",
   "channel": "경제원픽",
   "subscribers": 45,
-  "total_views": 28765,
-  "video_count": 66,
+  "total_views": 28865,
+  "video_count": 68,
   "videos": [
+    {
+      "id": "Bfd6UP9Ta_M",
+      "title": "11월 반도체 수출 629억 달러 역대 최대! 코스피 5,300선 회복과 향후 증시 전망은?",
+      "published": "2026-12-02T22:26:15Z",
+      "kind": "long",
+      "duration_s": 293,
+      "privacy": "public",
+      "views": 2,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "id": "nullXdjOKSQ",
+      "title": "엔비디아 젠슨 황, 중국 반도체 밀반출 결국 인정했다 #엔비디아 #미국증시 #경제뉴스",
+      "published": "2026-12-02T22:22:04Z",
+      "kind": "shorts",
+      "duration_s": 63,
+      "privacy": "public",
+      "views": 56,
+      "likes": 1,
+      "comments": 0
+    },
     {
       "id": "HpKNj5CeUBU",
       "title": "코스피 1.22% 상승, 반도체 훈풍에 5거래일 연속 올라 #코스피 #SK하이닉스 #경제뉴스",
@@ -12,7 +34,7 @@
       "kind": "shorts",
       "duration_s": 61,
       "privacy": "public",
-      "views": 16,
+      "views": 19,
       "likes": 1,
       "comments": 0
     },
@@ -45,7 +67,7 @@
       "kind": "shorts",
       "duration_s": 33,
       "privacy": "public",
-      "views": 19,
+      "views": 22,
       "likes": 2,
       "comments": 0
     },
@@ -67,7 +89,7 @@
       "kind": "shorts",
       "duration_s": 68,
       "privacy": "public",
-      "views": 75,
+      "views": 78,
       "likes": 1,
       "comments": 0
     },
@@ -89,7 +111,7 @@
       "kind": "shorts",
       "duration_s": 27,
       "privacy": "public",
-      "views": 614,
+      "views": 616,
       "likes": 3,
       "comments": 0
     },
@@ -111,7 +133,7 @@
       "kind": "shorts",
       "duration_s": 66,
       "privacy": "public",
-      "views": 269,
+      "views": 278,
       "likes": 2,
       "comments": 0
     },
@@ -133,7 +155,7 @@
       "kind": "shorts",
       "duration_s": 169,
       "privacy": "public",
-      "views": 15,
+      "views": 16,
       "likes": 1,
       "comments": 0
     },
@@ -155,7 +177,7 @@
       "kind": "shorts",
       "duration_s": 65,
       "privacy": "public",
-      "views": 345,
+      "views": 349,
       "likes": 4,
       "comments": 0
     },
@@ -166,7 +188,7 @@
       "kind": "shorts",
       "duration_s": 39,
       "privacy": "public",
-      "views": 547,
+      "views": 548,
       "likes": 1,
       "comments": 0
     },
@@ -177,7 +199,7 @@
       "kind": "shorts",
       "duration_s": 43,
       "privacy": "public",
-      "views": 1024,
+      "views": 1027,
       "likes": 5,
       "comments": 0
     },
@@ -342,7 +364,7 @@
       "kind": "shorts",
       "duration_s": 77,
       "privacy": "public",
-      "views": 973,
+      "views": 976,
       "likes": 11,
       "comments": 0
     },
@@ -496,7 +518,7 @@
       "kind": "long",
       "duration_s": 222,
       "privacy": "public",
-      "views": 46,
+      "views": 47,
       "likes": 1,
       "comments": 0
     },
@@ -531,28 +553,6 @@
       "privacy": "public",
       "views": 1002,
       "likes": 7,
-      "comments": 0
-    },
-    {
-      "id": "0BK0Fe0tjvY",
-      "title": "월가의 비난 속에서 AI 시대를 연 엔비디아의 2006년 결정",
-      "published": "2026-11-18T10:10:19Z",
-      "kind": "long",
-      "duration_s": 264,
-      "privacy": "public",
-      "views": 13,
-      "likes": 1,
-      "comments": 0
-    },
-    {
-      "id": "V8wL_cqHSxs",
-      "title": "월가가 비난한 [엔비디아] | 그때 그 결정 EP.6 · 엔비디아",
-      "published": "2026-11-18T10:10:05Z",
-      "kind": "shorts",
-      "duration_s": 32,
-      "privacy": "public",
-      "views": 445,
-      "likes": 1,
       "comments": 0
     }
   ]
