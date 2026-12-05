@@ -1,10 +1,21 @@
 {
-  "collected_at": "2026-12-04T01:01:50+00:00",
+  "collected_at": "2026-12-05T07:38:24+00:00",
   "channel": "경제원픽",
   "subscribers": 45,
-  "total_views": 28865,
-  "video_count": 68,
+  "total_views": 28932,
+  "video_count": 69,
   "videos": [
+    {
+      "id": "QnwXJhmpQBQ",
+      "title": "파산 위기 오픈AI는 왜 비영리를 포기하고 10억 달러를 받았을까 #오픈AI #인공지능 #기업이야기",
+      "published": "2026-12-04T08:59:56Z",
+      "kind": "shorts",
+      "duration_s": 119,
+      "privacy": "public",
+      "views": 3,
+      "likes": 1,
+      "comments": 0
+    },
     {
       "id": "Bfd6UP9Ta_M",
       "title": "11월 반도체 수출 629억 달러 역대 최대! 코스피 5,300선 회복과 향후 증시 전망은?",
@@ -12,7 +23,7 @@
       "kind": "long",
       "duration_s": 293,
       "privacy": "public",
-      "views": 2,
+      "views": 5,
       "likes": 0,
       "comments": 0
     },
@@ -23,7 +34,7 @@
       "kind": "shorts",
       "duration_s": 63,
       "privacy": "public",
-      "views": 56,
+      "views": 57,
       "likes": 1,
       "comments": 0
     },
@@ -45,7 +56,7 @@
       "kind": "shorts",
       "duration_s": 74,
       "privacy": "public",
-      "views": 6,
+      "views": 7,
       "likes": 2,
       "comments": 0
     },
@@ -56,7 +67,7 @@
       "kind": "shorts",
       "duration_s": 60,
       "privacy": "public",
-      "views": 88,
+      "views": 87,
       "likes": 4,
       "comments": 0
     },
@@ -89,7 +100,7 @@
       "kind": "shorts",
       "duration_s": 68,
       "privacy": "public",
-      "views": 78,
+      "views": 80,
       "likes": 1,
       "comments": 0
     },
@@ -111,7 +122,7 @@
       "kind": "shorts",
       "duration_s": 27,
       "privacy": "public",
-      "views": 616,
+      "views": 623,
       "likes": 3,
       "comments": 0
     },
@@ -122,7 +133,7 @@
       "kind": "shorts",
       "duration_s": 61,
       "privacy": "public",
-      "views": 352,
+      "views": 355,
       "likes": 5,
       "comments": 0
     },
@@ -133,7 +144,7 @@
       "kind": "shorts",
       "duration_s": 66,
       "privacy": "public",
-      "views": 278,
+      "views": 289,
       "likes": 2,
       "comments": 0
     },
@@ -155,8 +166,8 @@
       "kind": "shorts",
       "duration_s": 169,
       "privacy": "public",
-      "views": 16,
-      "likes": 1,
+      "views": 17,
+      "likes": 2,
       "comments": 0
     },
     {
@@ -177,7 +188,7 @@
       "kind": "shorts",
       "duration_s": 65,
       "privacy": "public",
-      "views": 349,
+      "views": 350,
       "likes": 4,
       "comments": 0
     },
@@ -199,7 +210,7 @@
       "kind": "shorts",
       "duration_s": 43,
       "privacy": "public",
-      "views": 1027,
+      "views": 1030,
       "likes": 5,
       "comments": 0
     },
@@ -221,7 +232,7 @@
       "kind": "shorts",
       "duration_s": 58,
       "privacy": "public",
-      "views": 993,
+      "views": 994,
       "likes": 12,
       "comments": 0
     },
@@ -287,7 +298,7 @@
       "kind": "long",
       "duration_s": 212,
       "privacy": "public",
-      "views": 7,
+      "views": 8,
       "likes": 2,
       "comments": 0
     },
@@ -320,7 +331,7 @@
       "kind": "shorts",
       "duration_s": 70,
       "privacy": "public",
-      "views": 801,
+      "views": 802,
       "likes": 18,
       "comments": 0
     },
@@ -408,7 +419,7 @@
       "kind": "shorts",
       "duration_s": 39,
       "privacy": "public",
-      "views": 975,
+      "views": 976,
       "likes": 12,
       "comments": 1
     },
@@ -542,17 +553,6 @@
       "privacy": "public",
       "views": 429,
       "likes": 2,
-      "comments": 0
-    },
-    {
-      "id": "nh-bHY8xEwo",
-      "title": "[증시] 앤트로픽 공모가 [83달러], 상장일 잡혔다 | 오늘의 원픽 #004",
-      "published": "2026-11-18T22:42:20Z",
-      "kind": "shorts",
-      "duration_s": 65,
-      "privacy": "public",
-      "views": 1002,
-      "likes": 7,
       "comments": 0
     }
   ]
