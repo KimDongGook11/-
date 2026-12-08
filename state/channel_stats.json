@@ -1,10 +1,32 @@
 {
-  "collected_at": "2026-12-07T07:59:24+00:00",
+  "collected_at": "2026-12-08T10:53:02+00:00",
   "channel": "경제원픽",
   "subscribers": 45,
-  "total_views": 28955,
-  "video_count": 69,
+  "total_views": 30528,
+  "video_count": 71,
   "videos": [
+    {
+      "id": "MRJk8E62hmA",
+      "title": "파산한 라이벌을 삼킨 현대자동차의 운명적 선택 #현대자동차 #기아 #기업역사",
+      "published": "2026-12-08T09:20:51Z",
+      "kind": "shorts",
+      "duration_s": 105,
+      "privacy": "public",
+      "views": 30,
+      "likes": 2,
+      "comments": 0
+    },
+    {
+      "id": "RZKBwPSc4I4",
+      "title": "파산 위기의 ASML, 고객사를 주주로 만든 41억 달러의 승부수 #ASML #반도체 #기업역사",
+      "published": "2026-12-07T09:28:16Z",
+      "kind": "shorts",
+      "duration_s": 130,
+      "privacy": "public",
+      "views": 1622,
+      "likes": 17,
+      "comments": 0
+    },
     {
       "id": "QnwXJhmpQBQ",
       "title": "파산 위기 오픈AI는 왜 비영리를 포기하고 10억 달러를 받았을까 #오픈AI #인공지능 #기업이야기",
@@ -12,7 +34,7 @@
       "kind": "shorts",
       "duration_s": 119,
       "privacy": "public",
-      "views": 3,
+      "views": 4,
       "likes": 1,
       "comments": 0
     },
@@ -397,7 +419,7 @@
       "kind": "shorts",
       "duration_s": 37,
       "privacy": "public",
-      "views": 1112,
+      "views": 1115,
       "likes": 8,
       "comments": 0
     },
@@ -531,28 +553,6 @@
       "privacy": "public",
       "views": 48,
       "likes": 1,
-      "comments": 0
-    },
-    {
-      "id": "DZ3kXBFVls0",
-      "title": "역대 최대 IPO 추진! 앤트로픽의 놀라운 결정",
-      "published": "2026-11-19T03:43:52Z",
-      "kind": "long",
-      "duration_s": 310,
-      "privacy": "public",
-      "views": 72,
-      "likes": 1,
-      "comments": 0
-    },
-    {
-      "id": "8u4iFeafCYY",
-      "title": "역대급 상장 앞둔 [앤트로픽] | 그때 그 결정 앤트로픽",
-      "published": "2026-11-19T03:42:38Z",
-      "kind": "shorts",
-      "duration_s": 41,
-      "privacy": "public",
-      "views": 429,
-      "likes": 2,
       "comments": 0
     }
   ]
