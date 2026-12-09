@@ -1,10 +1,21 @@
 {
-  "collected_at": "2026-12-08T10:53:02+00:00",
+  "collected_at": "2026-12-09T11:12:36+00:00",
   "channel": "경제원픽",
-  "subscribers": 45,
-  "total_views": 30528,
-  "video_count": 71,
+  "subscribers": 46,
+  "total_views": 31145,
+  "video_count": 72,
   "videos": [
+    {
+      "id": "diEjlchd_XU",
+      "title": "호재 뒤에 악재 숨긴 한미약품 늑장공시 사건의 전말 #한미약품 #제약주 #기업이야기",
+      "published": "2026-12-09T09:00:05Z",
+      "kind": "shorts",
+      "duration_s": 117,
+      "privacy": "public",
+      "views": 5,
+      "likes": 1,
+      "comments": 0
+    },
     {
       "id": "MRJk8E62hmA",
       "title": "파산한 라이벌을 삼킨 현대자동차의 운명적 선택 #현대자동차 #기아 #기업역사",
@@ -12,8 +23,8 @@
       "kind": "shorts",
       "duration_s": 105,
       "privacy": "public",
-      "views": 30,
-      "likes": 2,
+      "views": 583,
+      "likes": 5,
       "comments": 0
     },
     {
@@ -23,7 +34,7 @@
       "kind": "shorts",
       "duration_s": 130,
       "privacy": "public",
-      "views": 1622,
+      "views": 1641,
       "likes": 17,
       "comments": 0
     },
@@ -144,7 +155,7 @@
       "kind": "shorts",
       "duration_s": 27,
       "privacy": "public",
-      "views": 623,
+      "views": 624,
       "likes": 3,
       "comments": 0
     },
@@ -210,7 +221,7 @@
       "kind": "shorts",
       "duration_s": 65,
       "privacy": "public",
-      "views": 349,
+      "views": 350,
       "likes": 4,
       "comments": 0
     },
@@ -221,7 +232,7 @@
       "kind": "shorts",
       "duration_s": 39,
       "privacy": "public",
-      "views": 548,
+      "views": 550,
       "likes": 1,
       "comments": 0
     },
@@ -232,7 +243,7 @@
       "kind": "shorts",
       "duration_s": 43,
       "privacy": "public",
-      "views": 1033,
+      "views": 1034,
       "likes": 5,
       "comments": 0
     },
@@ -419,7 +430,7 @@
       "kind": "shorts",
       "duration_s": 37,
       "privacy": "public",
-      "views": 1115,
+      "views": 1116,
       "likes": 8,
       "comments": 0
     },
@@ -540,19 +551,8 @@
       "kind": "shorts",
       "duration_s": 74,
       "privacy": "public",
-      "views": 686,
+      "views": 688,
       "likes": 4,
-      "comments": 0
-    },
-    {
-      "id": "E-ZPD7nz5sA",
-      "title": "1993년 수능 도입, 대한민국 대입 시험의 대지진",
-      "published": "2026-11-19T09:33:06Z",
-      "kind": "long",
-      "duration_s": 222,
-      "privacy": "public",
-      "views": 48,
-      "likes": 1,
       "comments": 0
     }
   ]
