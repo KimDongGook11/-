@@ -82,7 +82,8 @@ TOPIC_WAIT_WEEKEND = 15
 # 어떤 경로로 '자동 실행'이 와도 만들지 않음. 텔레그램 명령(/new 등)으로 직접 만드는 건 언제든 됨.
 # 2026-12-03 사용자 결정: 자동 제작 전체 멈춤 (예전 값: "us,kr,history,talk")
 # 2026-12-04 사용자 결정: 그때 그 결정만 하루 1편(매일 18:00 공개)으로 재개
-AUTO_SERIES = [x.strip() for x in env("AUTO_SERIES", "history").split(",") if x.strip()]
+# 2026-12-10 사용자 결정: 그때 그 결정까지 자동 제작 전체 중단 (기본값 비움 → 예약·지연 실행이 와도 만들지 않음)
+AUTO_SERIES = [x.strip() for x in env("AUTO_SERIES", "").split(",") if x.strip()]
 # 채널 핸들 (설명란 구독 링크용). 2026-11-21 핸들 변경 완료 → 기본값. 다르게 쓰려면 Variables에 CHANNEL_HANDLE
 CHANNEL_HANDLE = env("CHANNEL_HANDLE", "@econonepick")
 
