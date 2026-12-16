@@ -1,8 +1,8 @@
 {
-  "collected_at": "2026-12-15T19:29:48+00:00",
+  "collected_at": "2026-12-16T11:43:02+00:00",
   "channel": "경제원픽",
   "subscribers": 46,
-  "total_views": 31427,
+  "total_views": 31428,
   "video_count": 73,
   "videos": [
     {
@@ -23,7 +23,7 @@
       "kind": "shorts",
       "duration_s": 117,
       "privacy": "public",
-      "views": 27,
+      "views": 28,
       "likes": 1,
       "comments": 0
     },
@@ -56,7 +56,7 @@
       "kind": "shorts",
       "duration_s": 119,
       "privacy": "public",
-      "views": 4,
+      "views": 5,
       "likes": 1,
       "comments": 0
     },
@@ -78,8 +78,8 @@
       "kind": "shorts",
       "duration_s": 63,
       "privacy": "public",
-      "views": 58,
-      "likes": 1,
+      "views": 59,
+      "likes": 2,
       "comments": 0
     },
     {
@@ -89,7 +89,7 @@
       "kind": "shorts",
       "duration_s": 61,
       "privacy": "public",
-      "views": 19,
+      "views": 20,
       "likes": 1,
       "comments": 0
     },
@@ -474,7 +474,7 @@
       "kind": "shorts",
       "duration_s": 42,
       "privacy": "public",
-      "views": 1196,
+      "views": 1197,
       "likes": 5,
       "comments": 0
     },
